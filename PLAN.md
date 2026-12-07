@@ -6,7 +6,9 @@ Aplicación web para computadora (tablet como secundario) que muestra una red de
 
 Los textos de música (`MU*`, `MA*`, `ML*`, `MM*`) tienen además un **modo letra** tipo Spotify que se activa al enfocarlos.
 
-**Estado: implementado con el dataset de 22 textos (15 originales + 7 académicos nuevos).**
+**Estado: implementado con el dataset actual (ver `data/texts.js`); el layout se genera por regla.**
+
+> **Actualización:** el layout ya no se escribe a mano. `tools/build-data.py` arma cada zona como una franja (academia arriba en filas, música a la izquierda y literatura a la derecha en columnas) y coloca los textos por subzona y número ascendente, con los ids bajos cerca del centro. La vista inicial se obtiene comprimiendo ese layout hacia el centro (`OVERLAP_COMPRESSION`) y el lienzo (`design.width`/`design.height`) se calcula desde el contenido más un margen. Las tablas `READABLE`, `OVERLAP` y `ANCHORS` que se mencionan más abajo ya no existen: quedan como registro de la etapa anterior.
 
 ## Estado actual del prototipo
 

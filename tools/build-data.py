@@ -5,9 +5,15 @@ Uso:
 
 El Excel vive fuera del proyecto; la ruta se puede pasar por argumento:
     python tools/build-data.py "C:/ruta/al/dataset.xlsx"
+
+El layout se calcula solo: cada zona ocupa una franja (academia arriba, música a
+la izquierda, literatura a la derecha), cada subzona arma su bloque y dentro de
+cada bloque los textos se ordenan por número, con el más bajo pegado al centro
+del mapa.
 """
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -17,7 +23,12 @@ ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / "data" / "texts.js"
 DEFAULT_SOURCE = Path(r"C:\Users\zucch\OneDrive\Documentos\Hipermediales\dataset.xlsx")
 
-DESIGN = {"width": 2400, "height": 2300, "background": "#000000"}
+# Aire alrededor del conjunto y entre bloques (px de diseño).
+MARGIN = 140
+GAP_X = 90
+GAP_Y = 90
+# Alto máximo de una columna antes de abrir otra dentro del mismo bloque.
+MAX_COLUMN_HEIGHT = 1150
 
 CATEGORIES = {
     "A": {
@@ -64,83 +75,49 @@ CATEGORIES = {
 # variante legible; los B breves conservan el cuerpo display de 52 px.
 B_LONG_THRESHOLD = 400
 
-# Distribución de zonas tomada de orden.png: academia arriba al centro, música
-# a la izquierda y abajo, literatura a la derecha. En el centro queda un
-# rectángulo vacío (x 900–1500, y 1050–1450) alrededor del cual se ordenan los
-# textos: dentro de cada zona, el número más bajo queda más cerca del centro.
-Y_OFFSET = 600
-ANCHORS = {
-    "academia": (1180, 400 + Y_OFFSET),
-    "musica-universal": (500, 880 + Y_OFFSET),
-    "musica-argentina": (640, 1040 + Y_OFFSET),
-    "musica-latinoamericana": (760, 960 + Y_OFFSET),
-    "literatura-latinoamericana": (1640, 1060 + Y_OFFSET),
+# Ancho de columna según categoría. Los B display necesitan más ancho para no
+# convertirse en una torre de líneas.
+WIDTH_BY_CATEGORY = {"A": 420, "B": 760, "B-long": 520, "C": 460}
+
+# Zonas: cada una tiene una esquina interior (la más cercana al centro del
+# mapa), una dirección de crecimiento y un ancho de franja.
+ZONES = {
+    "academia": {
+        "flow": "rows-up",
+        "inner": (400, 1150),
+        "span": 2400,
+        "subzones": ["AM", "AA", "AL", "AU"],
+        "label": "academia",
+    },
+    "musica": {
+        "flow": "cols-left",
+        "inner": (1050, 1240),
+        "max_height": 1150,
+        "subzones": ["MM", "MA", "ML", "MU"],
+        "label": "música",
+    },
+    "literatura": {
+        "flow": "cols-right",
+        "inner": (1650, 1240),
+        "max_height": 1150,
+        "subzones": ["LM", "LA", "LL", "LU"],
+        "label": "literatura",
+    },
 }
 
-# Punto de cada texto en la vista inicial. Comparten zona, pero con un
-# desplazamiento para que se vean como láminas superpuestas y no como un bloque
-# macizo: se distinguen los textos y a la vez siguen pisándose entre sí. La
-# cámara encuadra todos estos centros al abrir.
-OVERLAP = {
-    # Academia: AU en dos filas y AM en la fila inferior.
-    "AU9": {"x": 980, "y": 760},
-    "AU8": {"x": 1180, "y": 745},
-    "AU10": {"x": 1380, "y": 760},
-    "AU6": {"x": 950, "y": 935},
-    "AU4": {"x": 1180, "y": 915},
-    "AU5": {"x": 1410, "y": 935},
-    "AU7": {"x": 1640, "y": 920},
-    "AM1": {"x": 1070, "y": 1085},
-    "AM2": {"x": 1270, "y": 1100},
-    "AM3": {"x": 1480, "y": 1085},
-    # Canciones de la izquierda (MU, MA y ML): un solo grupo apretado; las
-    # tres zonas se pisan entre sí y con la columna de MU.
-    "MU4": {"x": 420, "y": 1210},
-    "MU3": {"x": 420, "y": 1242},
-    "MU1": {"x": 420, "y": 1274},
-    "MU2": {"x": 420, "y": 1306},
-    "MA5": {"x": 640, "y": 1480},
-    "MA1": {"x": 760, "y": 1410},
-    "MA3": {"x": 700, "y": 1510},
-    "MA2": {"x": 820, "y": 1460},
-    "MA4": {"x": 880, "y": 1580},
-    "ML1": {"x": 1000, "y": 1420},
-    "ML2": {"x": 1000, "y": 1560},
-    # Literatura: una sola lámina a la derecha.
-    "LL1": {"x": 1900, "y": 1420},
-}
+# La vista inicial comprime el layout legible hacia el centro: la composición
+# se conserva pero los textos se pisan como láminas.
+OVERLAP_COMPRESSION = 0.5
 
-# Posición legible y ancho de cada texto. Los centros se eligieron para dejar
-# 80–100 px de aire entre bloques y un centro vacío; se verifican sin
-# solapamientos con ?layout=read.
-READABLE = {
-    # Academia: AM1–AM3 en la fila interior; AU4–AU7 después; AU8–AU10 al fondo.
-    "AM1": {"x": 1010, "y": 942, "width": 420},
-    "AM2": {"x": 1530, "y": 876, "width": 420},
-    "AM3": {"x": 2100, "y": 890, "width": 520},
-    "AU4": {"x": 900, "y": 597, "width": 520},
-    "AU5": {"x": 1500, "y": 545, "width": 520},
-    "AU6": {"x": 300, "y": 571, "width": 520},
-    "AU7": {"x": 2100, "y": 578, "width": 520},
-    "AU8": {"x": 1200, "y": 218, "width": 520},
-    "AU9": {"x": 600, "y": 212, "width": 520},
-    "AU10": {"x": 1800, "y": 192, "width": 520},
-    # Música universal: columna a la izquierda, MU1 el más cercano al centro.
-    "MU1": {"x": 400, "y": 1220, "width": 400},
-    "MU2": {"x": 400, "y": 1420, "width": 400},
-    "MU3": {"x": 400, "y": 1030, "width": 400},
-    "MU4": {"x": 400, "y": 860, "width": 400},
-    # Música argentina: MA1–MA4 en dos columnas y MA5 al fondo a la izquierda.
-    "MA1": {"x": 1100, "y": 1580, "width": 420},
-    "MA2": {"x": 1600, "y": 1700, "width": 420},
-    "MA3": {"x": 1050, "y": 1850, "width": 420},
-    "MA4": {"x": 1600, "y": 2010, "width": 420},
-    "MA5": {"x": 480, "y": 1900, "width": 460},
-    # Música latinoamericana: columna a la derecha del centro.
-    "ML1": {"x": 2090, "y": 1550, "width": 400},
-    "ML2": {"x": 2090, "y": 1850, "width": 400},
-    # Literatura: arriba a la derecha.
-    "LL1": {"x": 2100, "y": 1200, "width": 520},
+# Inicial del id -> zona.
+ZONE_BY_INITIAL = {"A": "academia", "M": "musica", "L": "literatura"}
+
+# Nombre de la subzona, para el campo theme del dataset.
+SUBZONE_NAMES = {
+    "M": "mia",
+    "A": "argentina",
+    "L": "latinoamericana",
+    "U": "universal",
 }
 
 # Correcciones puntuales de saltos de línea perdidos en el Excel.
@@ -150,20 +127,6 @@ LINE_FIXES = {
         "Come with me\nIn the demonstration of this evidence"
     ),
 }
-
-ZONE_PREFIXES = [
-    ("AM", "academia"),
-    ("MU", "musica-universal"),
-    ("MA", "musica-argentina"),
-    ("ML", "musica-latinoamericana"),
-    ("MM", "musica-latinoamericana"),
-    ("LL", "literatura-latinoamericana"),
-    ("L", "literatura-latinoamericana"),
-    ("AU", "academia"),
-    ("AA", "academia"),
-    ("AL", "academia"),
-    ("A", "academia"),
-]
 
 
 def normalize(text):
@@ -179,14 +142,30 @@ def normalize(text):
 
 def zone_for(text_id):
     up = text_id.upper()
-    for prefix, zone in ZONE_PREFIXES:
-        if up.startswith(prefix):
-            return zone
-    return "academia"
+    return ZONE_BY_INITIAL.get(up[:1], "academia")
+
+
+def subzone_for(text_id):
+    up = text_id.upper()
+    return up[:2] if len(up) > 1 else up[:1]
+
+
+def theme_for(text_id):
+    zone = zone_for(text_id)
+    sub = subzone_for(text_id)
+    letter = sub[-1]
+    if len(sub) == 2 and letter in SUBZONE_NAMES:
+        return f"{zone}-{SUBZONE_NAMES[letter]}"
+    return zone
 
 
 def is_lyrics(text_id):
     return text_id.upper().startswith("M")
+
+
+def number_for(text_id):
+    digits = "".join(ch for ch in text_id if ch.isdigit())
+    return int(digits) if digits else 0
 
 
 def readable_lines(text):
@@ -205,45 +184,255 @@ def readable_lines(text):
     return lines
 
 
+def estimate_height(text, category, width):
+    """Alto aproximado del bloque, para reservar lugar sin solapamientos.
+
+    No reemplaza la medición del navegador: sobreestima un poco a propósito
+    para que el aire entre bloques se mantenga.
+    """
+    style = CATEGORIES[category]
+    size = style["fontSize"]
+    line_height = style["lineHeight"]
+    anton = style["fontFamily"].startswith("'Anton'")
+    char_width = size * (0.50 if anton else 0.55) * 1.06
+    per_line = max(6, int(width / char_width))
+    lines = 0
+    for raw in text.split("\n"):
+        if not raw.strip():
+            lines += 1
+        else:
+            lines += max(1, math.ceil(len(raw) / per_line))
+    return lines * line_height
+
+
+def pack_rows(items, x0, y_bottom, span):
+    """Filas que crecen hacia arriba desde y_bottom. Primera fila = más cercana
+    al centro. Devuelve centros y alto total."""
+    rows, current, current_w = [], [], 0
+    for item in items:
+        add = item["width"] if not current else item["width"] + GAP_X
+        if current and current_w + add > span:
+            rows.append(current)
+            current, current_w = [], 0
+            add = item["width"]
+        current.append(item)
+        current_w += add
+    if current:
+        rows.append(current)
+
+    positions = {}
+    y_cursor = y_bottom
+    for row in rows:
+        row_h = max(item["height"] for item in row)
+        row_w = sum(item["width"] for item in row) + GAP_X * (len(row) - 1)
+        x_cursor = x0 + max(0, (span - row_w) / 2)
+        for item in row:
+            positions[item["id"]] = (x_cursor + item["width"] / 2, y_cursor - row_h / 2)
+            x_cursor += item["width"] + GAP_X
+        y_cursor -= row_h + GAP_Y
+    total_h = y_bottom - (y_cursor + GAP_Y)
+    return positions, total_h
+
+
+def pack_columns(items, x_edge, y_top, direction, max_height=MAX_COLUMN_HEIGHT):
+    """Columnas de ítems apilados; direction -1 crece a la izquierda, +1 a la
+    derecha. Devuelve centros y ancho total."""
+    columns, current, current_h = [], [], 0
+    for item in items:
+        add = item["height"] if not current else item["height"] + GAP_Y
+        if current and current_h + add > max_height:
+            columns.append(current)
+            current, current_h = [], 0
+            add = item["height"]
+        current.append(item)
+        current_h += add
+    if current:
+        columns.append(current)
+
+    column_widths = [max(item["width"] for item in column) for column in columns]
+    block_w = sum(column_widths) + GAP_X * (len(columns) - 1)
+    x_cursor = x_edge if direction > 0 else x_edge - block_w
+
+    positions = {}
+    for column, column_w in zip(columns, column_widths):
+        y_cursor = y_top
+        for item in column:
+            positions[item["id"]] = (x_cursor + column_w / 2, y_cursor + item["height"] / 2)
+            y_cursor += item["height"] + GAP_Y
+        x_cursor += column_w + GAP_X
+    return positions, block_w
+
+
+def overlaps(entries):
+    """Pares de bloques cuyos rectángulos se tocan (solo para avisar)."""
+    rects = [
+        (
+            entry["id"],
+            entry["readable"]["x"] - entry["width"] / 2,
+            entry["readable"]["y"] - entry["height"] / 2,
+            entry["readable"]["x"] + entry["width"] / 2,
+            entry["readable"]["y"] + entry["height"] / 2,
+        )
+        for entry in entries
+    ]
+    found = []
+    for i, a in enumerate(rects):
+        for b in rects[i + 1 :]:
+            dx = min(a[3], b[3]) - max(a[1], b[1])
+            dy = min(a[4], b[4]) - max(a[2], b[2])
+            if dx > 1 and dy > 1:
+                found.append((a[0], b[0], round(dx), round(dy)))
+    return found
+
+
 def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SOURCE
     wb = openpyxl.load_workbook(source, data_only=True)
     ws = wb[wb.sheetnames[0]]
 
-    texts = []
+    raw_rows = []
     for row in range(2, ws.max_row + 1):
         raw_id = ws.cell(row, 1).value
         if not raw_id:
             continue
-        text_id = str(raw_id).strip()
-        category = str(ws.cell(row, 2).value or "A").strip().upper()
-        content = normalize(ws.cell(row, 3).value or "")
+        raw_rows.append(
+            (
+                str(raw_id).strip(),
+                str(ws.cell(row, 2).value or "").strip().upper(),
+                normalize(ws.cell(row, 3).value or ""),
+            )
+        )
+
+    # Categoría final declarada (los B largos ya convertidos a B-long). Una
+    # categoría vacía se hereda de la serie solo si la serie tiene al menos
+    # tres textos declarados y todos coinciden; si no, va como A.
+    declared = {}
+    for text_id, category, content in raw_rows:
+        final = category
+        if final == "B" and len(content) > B_LONG_THRESHOLD:
+            final = "B-long"
+        if final:
+            declared.setdefault(subzone_for(text_id), []).append(final)
+    inferred = {}
+    for text_id, category, _ in raw_rows:
+        if category:
+            continue
+        series = set(declared.get(subzone_for(text_id), []))
+        if len(series) == 1 and len(declared.get(subzone_for(text_id), [])) >= 3:
+            inferred[text_id] = next(iter(series))
+        else:
+            inferred[text_id] = "A"
+
+    entries = []
+    for text_id, category, content in raw_rows:
+        category = category or inferred.get(text_id, "A")
         if category == "B" and len(content) > B_LONG_THRESHOLD:
             category = "B-long"
-        shape = READABLE[text_id]
-        zone = zone_for(text_id)
-        anchor = ANCHORS[zone]
-        start = OVERLAP.get(text_id, {})
-        entry = {
-            "id": text_id,
-            "category": category if category in CATEGORIES else "A",
-            "theme": zone,
-            "lyrics": is_lyrics(text_id),
-            "width": shape["width"],
-            "z": 10 + len(texts),
-            "overlap": {
-                "x": start.get("x", anchor[0]),
-                "y": start.get("y", anchor[1]),
-            },
-            "readable": {"x": shape["x"], "y": shape["y"]},
-            "content": content,
+        if category not in CATEGORIES:
+            category = "A"
+        width = WIDTH_BY_CATEGORY[category]
+        entries.append(
+            {
+                "id": text_id,
+                "category": category,
+                "theme": theme_for(text_id),
+                "zone": zone_for(text_id),
+                "subzone": subzone_for(text_id),
+                "lyrics": is_lyrics(text_id),
+                "width": width,
+                "height": estimate_height(content, category, width),
+                "content": content,
+            }
+        )
+
+    # Layout legible: por zona, ordenado por subzona y número ascendente. Los
+    # ids bajos quedan primero, es decir pegados al centro del mapa; los altos
+    # se van al fondo de la franja.
+    for zone_name, setup in ZONES.items():
+        items_of_zone = sorted(
+            [e for e in entries if e["zone"] == zone_name],
+            key=lambda e: (
+                setup["subzones"].index(e["subzone"]) if e["subzone"] in setup["subzones"] else 99,
+                number_for(e["id"]),
+                e["id"],
+            ),
+        )
+        if not items_of_zone:
+            continue
+        cursor_x, cursor_y = setup["inner"]
+        if setup["flow"] == "rows-up":
+            positions, _ = pack_rows(items_of_zone, cursor_x, cursor_y, setup["span"])
+        elif setup["flow"] == "cols-left":
+            positions, _ = pack_columns(
+                items_of_zone, cursor_x, cursor_y, -1, setup["max_height"]
+            )
+        else:
+            positions, _ = pack_columns(
+                items_of_zone, cursor_x, cursor_y, 1, setup["max_height"]
+            )
+        for entry in items_of_zone:
+            entry["readable"] = {
+                "x": round(positions[entry["id"]][0], 1),
+                "y": round(positions[entry["id"]][1], 1),
+            }
+
+    # Vista inicial: el mismo mapa comprimido hacia su centro, para que los
+    # textos se pisen como láminas sin perder la composición.
+    center_x = (
+        min(e["readable"]["x"] for e in entries) + max(e["readable"]["x"] for e in entries)
+    ) / 2
+    center_y = (
+        min(e["readable"]["y"] for e in entries) + max(e["readable"]["y"] for e in entries)
+    ) / 2
+    for entry in entries:
+        entry["overlap"] = {
+            "x": round(center_x + (entry["readable"]["x"] - center_x) * OVERLAP_COMPRESSION, 1),
+            "y": round(center_y + (entry["readable"]["y"] - center_y) * OVERLAP_COMPRESSION, 1),
+        }
+
+    # Lienzo: se calcula desde el contenido real (legible y superpuesto) más
+    # un margen, así crece solo cuando entran textos nuevos.
+    min_x = min(e["readable"]["x"] - e["width"] / 2 for e in entries)
+    max_x = max(e["readable"]["x"] + e["width"] / 2 for e in entries)
+    min_y = min(e["readable"]["y"] - e["height"] / 2 for e in entries)
+    max_y = max(e["readable"]["y"] + e["height"] / 2 for e in entries)
+    min_x = min(min_x, min(e["overlap"]["x"] - e["width"] / 2 for e in entries))
+    max_x = max(max_x, max(e["overlap"]["x"] + e["width"] / 2 for e in entries))
+    min_y = min(min_y, min(e["overlap"]["y"] - e["height"] / 2 for e in entries))
+    max_y = max(max_y, max(e["overlap"]["y"] + e["height"] / 2 for e in entries))
+
+    shift_x = MARGIN - min_x
+    shift_y = MARGIN - min_y
+    for entry in entries:
+        entry["readable"]["x"] = round(entry["readable"]["x"] + shift_x, 1)
+        entry["readable"]["y"] = round(entry["readable"]["y"] + shift_y, 1)
+        entry["overlap"]["x"] = round(entry["overlap"]["x"] + shift_x, 1)
+        entry["overlap"]["y"] = round(entry["overlap"]["y"] + shift_y, 1)
+
+    design = {
+        "width": int(math.ceil(max_x - min_x + 2 * MARGIN)),
+        "height": int(math.ceil(max_y - min_y + 2 * MARGIN)),
+        "background": "#000000",
+    }
+
+    texts = []
+    for index, entry in enumerate(entries):
+        item = {
+            "id": entry["id"],
+            "category": entry["category"],
+            "theme": entry["theme"],
+            "lyrics": entry["lyrics"],
+            "width": entry["width"],
+            "z": 10 + index,
+            "overlap": entry["overlap"],
+            "readable": entry["readable"],
+            "content": entry["content"],
         }
         if entry["lyrics"]:
-            entry["lines"] = readable_lines(content)
-        texts.append(entry)
+            item["lines"] = readable_lines(entry["content"])
+        texts.append(item)
 
-    payload = {"design": DESIGN, "categories": CATEGORIES, "texts": texts}
-
+    payload = {"design": design, "categories": CATEGORIES, "texts": texts}
     lines = [
         "// Archivo generado por tools/build-data.py — no editar a mano.",
         "window.TEXT_NETWORK = " + json.dumps(payload, ensure_ascii=False, indent=2) + ";",
@@ -252,12 +441,17 @@ def main():
     DEST.parent.mkdir(parents=True, exist_ok=True)
     DEST.write_text("\n".join(lines), encoding="utf-8")
 
-    print(f"{DEST} — {len(texts)} textos")
-    for entry in texts:
-        print(
-            f"  {entry['id']:4} {entry['category']} {entry['theme']:28} "
-            f"{len(entry['content']):5} chars"
-        )
+    print(f"{DEST} — {len(texts)} textos, lienzo {design['width']}×{design['height']}")
+    for zone_name, setup in ZONES.items():
+        ids = [e["id"] for e in entries if e["zone"] == zone_name]
+        print(f"  {setup['label']:10} {len(ids):2}  {' '.join(ids)}")
+    issues = overlaps(entries)
+    if issues:
+        print("  solapamientos estimados:")
+        for a, b, dx, dy in issues:
+            print(f"    {a} / {b}  ({dx}×{dy} px)")
+    else:
+        print("  sin solapamientos estimados")
 
 
 if __name__ == "__main__":

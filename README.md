@@ -1,6 +1,6 @@
 # Red de textos
 
-Pieza web interactiva: un mapa navegable de textos sobre un lienzo negro, organizado en tres zonas temáticas: **academia**, **música** y **literatura**. La zona de música se abre, a su vez, en tres subzonas: universal, argentina y latinoamericana.
+Pieza web interactiva: un mapa navegable de textos sobre un lienzo negro, organizado en tres zonas temáticas: **academia** (banda superior), **música** (grupo de la izquierda) y **literatura** (columna de la derecha). Cada zona se abre en subzonas: mía, argentina, latinoamericana y universal.
 
 A distancia, los textos se ven como láminas superpuestas; al acercarse se separan hasta quedar legibles y el más cercano al cursor toma foco mientras el resto se atenúa. Los textos de música suman un **modo letra** con avance automático.
 
@@ -46,8 +46,8 @@ Luego `http://127.0.0.1:8765`.
 El origen es una planilla Excel (`dataset.xlsx`, columna 1 = id, 2 = categoría, 3 = texto) que **no** está en el repositorio. `tools/build-data.py` la lee y escribe `data/texts.js` con:
 
 - categoría y estilo tipográfico de cada texto;
-- su zona temática, derivada del prefijo del id (`AM`/`AU` → academia, `MU` → música universal, `MA` → música argentina, `ML`/`MM` → música latinoamericana, `LL` → literatura);
-- dos posiciones por texto: una para la vista superpuesta y otra para el layout legible;
+- su zona y subzona, derivadas del prefijo del id (ver *Zonas, subzonas y prefijos*);
+- una posición en el layout legible, generada por zona, subzona y número; la vista inicial sale de comprimir ese mismo layout hacia el centro;
 - las líneas de letra de los textos de música (`/` separa versos, `//` separa estrofas).
 
 Para regenerarlo hace falta Python 3 con `openpyxl`:
@@ -58,6 +58,38 @@ python tools/build-data.py "ruta/al/dataset.xlsx"
 ```
 
 Conviene correrlo solo si cambia el Excel o se mueven textos a mano en `tools/build-data.py`, y revisar después que el layout legible siga sin solapamientos.
+
+### Zonas, subzonas y prefijos
+
+El id de cada texto se compone de una inicial de zona, una segunda letra opcional de subzona y un número: `AU4`, `MA1`, `LL2`.
+
+- **Zona**: `A` academia, `M` música, `L` literatura.
+- **Subzona**: `M` mía, `A` argentina, `L` latinoamericana, `U` universal. Sin segunda letra, el texto pertenece a la zona sin subzona.
+- **Número**: ordena los textos dentro de su subzona; por convención, el más bajo queda más cerca del centro del mapa.
+
+| Prefijo | Zona | Subzona |
+|---|---|---|
+| `A` | academia | — |
+| `AM` | academia | mía |
+| `AA` | academia | argentina |
+| `AL` | academia | latinoamericana |
+| `AU` | academia | universal |
+| `M` | música | — |
+| `MM` | música | mía |
+| `MA` | música | argentina |
+| `ML` | música | latinoamericana |
+| `MU` | música | universal |
+| `L` | literatura | — |
+| `LM` | literatura | mía |
+| `LA` | literatura | argentina |
+| `LL` | literatura | latinoamericana |
+| `LU` | literatura | universal |
+
+Para el mapa, las subzonas comparten el espacio de su zona: toda la academia ocupa la banda superior, toda la música el grupo de la izquierda y toda la literatura la columna de la derecha. Los textos de música (prefijo `M`) son los únicos que muestran el modo letra.
+
+### Agregar un texto
+
+Basta con sumar la fila al Excel y volver a correr el script. El texto entra en la zona y subzona que le marca el id, se ubica entre los de su serie respetando el orden de los números (los bajos quedan más cerca del centro) y el lienzo se agranda solo si hace falta. No hay coordenadas que mantener a mano: el encuadre inicial se recalcula comprimiendo el conjunto hacia el centro.
 
 ## Categorías tipográficas
 
