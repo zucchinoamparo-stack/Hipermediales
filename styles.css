@@ -106,6 +106,20 @@ body.is-dragging #stage {
   z-index: 1000 !important;
 }
 
+/* Autoría al pie del bloque: dos líneas abajo del párrafo, alineada con el
+   texto y no corriendo hacia la derecha. */
+.text__author {
+  display: block;
+  text-align: center;
+  font-size: min(0.8em, 7.5px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+
 /* Modo letra (textos con id M) */
 
 .lyrics {

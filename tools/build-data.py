@@ -75,9 +75,21 @@ CATEGORIES = {
 # variante legible; los B breves conservan el cuerpo display de 52 px.
 B_LONG_THRESHOLD = 400
 
-# Ancho de columna según categoría. Los B display necesitan más ancho para no
-# convertirse en una torre de líneas.
-WIDTH_BY_CATEGORY = {"A": 420, "B": 760, "B-long": 520, "C": 460}
+# Ancho de columna según zona y categoría. La academia conserva el ancho con el
+# que se publicó (párrafos con sus saltos originales); música y literatura usan
+# columnas más angostas porque sus párrafos se cortan a 8 palabras.
+WIDTH_BY_ZONE = {
+    "academia": {"A": 420, "B": 760, "B-long": 520, "C": 460},
+    "musica": {"A": 320, "B": 500, "B-long": 360, "C": 330},
+    "literatura": {"A": 320, "B": 500, "B-long": 360, "C": 330},
+}
+
+# Los párrafos de música y literatura se cortan en líneas de esta cantidad
+# exacta de palabras enteras.
+WORDS_PER_LINE = 8
+
+# Alto extra de la autoría al pie: dos líneas en blanco más la línea del nombre.
+
 
 # Zonas: cada una tiene una esquina interior (la más cercana al centro del
 # mapa), una dirección de crecimiento y un ancho de franja.
@@ -105,9 +117,11 @@ ZONES = {
     },
 }
 
-# La vista inicial comprime el layout legible hacia el centro: la composición
-# se conserva pero los textos se pisan como láminas.
-OVERLAP_COMPRESSION = 0.5
+# La vista inicial mantiene el centro de cada zona en su lugar y comprime los
+# textos de cada zona hacia adentro: se pisan entre sí, pero las zonas quedan
+# separadas y el centro libre. Academia ya se lee bien con 0.55; música y
+# literatura se aprietan un poco más para que el pisado se note parejo.
+OVERLAP_COMPRESSION = {"academia": 0.28, "musica": 0.30, "literatura": 0.30}
 
 # Inicial del id -> zona.
 ZONE_BY_INITIAL = {"A": "academia", "M": "musica", "L": "literatura"}
@@ -184,7 +198,20 @@ def readable_lines(text):
     return lines
 
 
-def estimate_height(text, category, width):
+def wrap_words(text, per_line=WORDS_PER_LINE):
+    """Corta cada párrafo en líneas de `per_line` palabras enteras."""
+    out = []
+    for paragraph in text.split("\n"):
+        words = paragraph.split()
+        if not words:
+            out.append("")
+            continue
+        for start in range(0, len(words), per_line):
+            out.append(" ".join(words[start : start + per_line]))
+    return "\n".join(out)
+
+
+def estimate_height(text, category, width, has_author=False):
     """Alto aproximado del bloque, para reservar lugar sin solapamientos.
 
     No reemplaza la medición del navegador: sobreestima un poco a propósito
@@ -202,7 +229,10 @@ def estimate_height(text, category, width):
             lines += 1
         else:
             lines += max(1, math.ceil(len(raw) / per_line))
-    return lines * line_height
+    total = lines * line_height
+    if has_author:
+        total += 2 * line_height + 10
+    return total
 
 
 def pack_rows(items, x0, y_bottom, span):
@@ -300,6 +330,7 @@ def main():
                 str(raw_id).strip(),
                 str(ws.cell(row, 2).value or "").strip().upper(),
                 normalize(ws.cell(row, 3).value or ""),
+                str(ws.cell(row, 4).value or "").strip(),
             )
         )
 
@@ -307,14 +338,14 @@ def main():
     # categoría vacía se hereda de la serie solo si la serie tiene al menos
     # tres textos declarados y todos coinciden; si no, va como A.
     declared = {}
-    for text_id, category, content in raw_rows:
+    for text_id, category, content, _ in raw_rows:
         final = category
         if final == "B" and len(content) > B_LONG_THRESHOLD:
             final = "B-long"
         if final:
             declared.setdefault(subzone_for(text_id), []).append(final)
     inferred = {}
-    for text_id, category, _ in raw_rows:
+    for text_id, category, _, _ in raw_rows:
         if category:
             continue
         series = set(declared.get(subzone_for(text_id), []))
@@ -324,13 +355,23 @@ def main():
             inferred[text_id] = "A"
 
     entries = []
-    for text_id, category, content in raw_rows:
+    for text_id, category, content, author in raw_rows:
         category = category or inferred.get(text_id, "A")
         if category == "B" and len(content) > B_LONG_THRESHOLD:
             category = "B-long"
         if category not in CATEGORIES:
             category = "A"
-        width = WIDTH_BY_CATEGORY[category]
+        width = WIDTH_BY_ZONE[zone_for(text_id)][category]
+        # La academia vuelve al párrafo original (saltos del Excel + ajuste por
+        # ancho); música y literatura se cortan a 8 palabras por línea.
+        if zone_for(text_id) == "academia":
+            wrapped = content
+        else:
+            wrapped = wrap_words(content)
+        verse_lines = readable_lines(content) if is_lyrics(text_id) else None
+        # Los textos de música se muestran como versos (modo letra), no con el
+        # corte a 8 palabras: el alto se estima sobre lo que realmente se ve.
+        shown = "\n".join(verse_lines) if verse_lines else wrapped
         entries.append(
             {
                 "id": text_id,
@@ -340,8 +381,11 @@ def main():
                 "subzone": subzone_for(text_id),
                 "lyrics": is_lyrics(text_id),
                 "width": width,
-                "height": estimate_height(content, category, width),
-                "content": content,
+                "height": estimate_height(shown, category, width, bool(author)),
+                "content": wrapped,
+                "content_raw": content,
+                "verse_lines": verse_lines,
+                "author": author,
             }
         )
 
@@ -376,19 +420,30 @@ def main():
                 "y": round(positions[entry["id"]][1], 1),
             }
 
-    # Vista inicial: el mismo mapa comprimido hacia su centro, para que los
-    # textos se pisen como láminas sin perder la composición.
-    center_x = (
-        min(e["readable"]["x"] for e in entries) + max(e["readable"]["x"] for e in entries)
-    ) / 2
-    center_y = (
-        min(e["readable"]["y"] for e in entries) + max(e["readable"]["y"] for e in entries)
-    ) / 2
-    for entry in entries:
-        entry["overlap"] = {
-            "x": round(center_x + (entry["readable"]["x"] - center_x) * OVERLAP_COMPRESSION, 1),
-            "y": round(center_y + (entry["readable"]["y"] - center_y) * OVERLAP_COMPRESSION, 1),
-        }
+    # Vista inicial: cada zona se comprime hacia su propio centro, así los
+    # textos de una misma zona se pisan como láminas pero las tres zonas
+    # quedan separadas y el centro del mapa sigue libre.
+    for zone_name in ZONES:
+        items_of_zone = [e for e in entries if e["zone"] == zone_name]
+        if not items_of_zone:
+            continue
+        center_x = (
+            min(e["readable"]["x"] for e in items_of_zone)
+            + max(e["readable"]["x"] for e in items_of_zone)
+        ) / 2
+        center_y = (
+            min(e["readable"]["y"] for e in items_of_zone)
+            + max(e["readable"]["y"] for e in items_of_zone)
+        ) / 2
+        for entry in items_of_zone:
+            entry["overlap"] = {
+                "x": round(
+                    center_x + (entry["readable"]["x"] - center_x) * OVERLAP_COMPRESSION[zone_name], 1
+                ),
+                "y": round(
+                    center_y + (entry["readable"]["y"] - center_y) * OVERLAP_COMPRESSION[zone_name], 1
+                ),
+            }
 
     # Lienzo: se calcula desde el contenido real (legible y superpuesto) más
     # un margen, así crece solo cuando entran textos nuevos.
@@ -427,9 +482,10 @@ def main():
             "overlap": entry["overlap"],
             "readable": entry["readable"],
             "content": entry["content"],
+            "author": entry["author"],
         }
         if entry["lyrics"]:
-            item["lines"] = readable_lines(entry["content"])
+            item["lines"] = entry["verse_lines"] or readable_lines(entry["content_raw"])
         texts.append(item)
 
     payload = {"design": design, "categories": CATEGORIES, "texts": texts}

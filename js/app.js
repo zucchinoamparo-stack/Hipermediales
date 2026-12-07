@@ -75,6 +75,15 @@
       el.textContent = entry.content;
     }
 
+    if (entry.author) {
+      const author = document.createElement("span");
+      author.className = "text__author";
+      author.textContent = entry.author;
+      author.style.textAlign = "center";
+      author.style.marginTop = category.lineHeight * 2 + "px";
+      el.appendChild(author);
+    }
+
     world.appendChild(el);
     return item;
   }
