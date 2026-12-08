@@ -6,14 +6,18 @@ Uso:
 El Excel vive fuera del proyecto; la ruta se puede pasar por argumento:
     python tools/build-data.py "C:/ruta/al/dataset.xlsx"
 
-El layout se calcula solo: cada zona ocupa una franja (academia arriba, música a
-la izquierda, literatura a la derecha), cada subzona arma su bloque y dentro de
-cada bloque los textos se ordenan por número, con el más bajo pegado al centro
-del mapa.
+El layout se calcula en dos tiempos. Primero se arma un orden legible: cada zona
+ocupa una franja (academia arriba, música a la izquierda, literatura a la
+derecha), cada subzona arma su bloque y dentro de cada bloque los textos se
+ordenan por número, con el más bajo pegado al centro del mapa. Después ese orden
+se "despeina" con una relajación (ver `forest_layout`): los textos orbitan su
+lugar y se reparten el aire de forma despareja, con racimos y claros, que es el
+layout que publica el sitio.
 """
 
 import json
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -22,9 +26,12 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / "data" / "texts.js"
 DEFAULT_SOURCE = Path(r"C:\Users\zucch\OneDrive\Documentos\Hipermediales\dataset.xlsx")
+# Medidas reales de los textos tomadas en el navegador. El despeinado necesita
+# los altos verdaderos (los estimados no alcanzan para que nada se pise).
+METRICS = Path(__file__).resolve().parent / "text-metrics.json"
 
 # Aire alrededor del conjunto y entre bloques (px de diseño).
-MARGIN = 140
+MARGIN = 160
 GAP_X = 90
 GAP_Y = 90
 # Alto máximo de una columna antes de abrir otra dentro del mismo bloque.
@@ -116,6 +123,19 @@ ZONES = {
         "label": "literatura",
     },
 }
+
+# Despeinado del layout legible. Academia y música se relajan en una primera
+# pasada; literatura se vuelve a despeinar en una segunda pasada (con A y M como
+# obstáculos fijos) para que su desorden no mueva ni un píxel las otras zonas.
+FOREST_SEED = 20261207
+FOREST_LITERATURE_SEED = 918273
+FOREST_SIGMA = {"academia": 265, "musica": 285, "literatura": 285}
+FOREST_STEPS = 1500
+FOREST_LITERATURE_STEPS = 1100
+# Radio del hueco central: ningún texto se monta sobre el centro del mapa.
+CENTER_CLEAR = 430
+# LA1 se apoya junto a este texto (quedaba demasiado lejos de su subzona).
+LA1_ANCHOR = "LA4"
 
 # La vista inicial mantiene el centro de cada zona en su lugar y comprime los
 # textos de cada zona hacia adentro: se pisan entre sí, pero las zonas quedan
@@ -293,18 +313,23 @@ def pack_columns(items, x_edge, y_top, direction, max_height=MAX_COLUMN_HEIGHT):
     return positions, block_w
 
 
-def overlaps(entries):
+def overlaps(entries, metrics=None):
     """Pares de bloques cuyos rectángulos se tocan (solo para avisar)."""
-    rects = [
-        (
-            entry["id"],
-            entry["readable"]["x"] - entry["width"] / 2,
-            entry["readable"]["y"] - entry["height"] / 2,
-            entry["readable"]["x"] + entry["width"] / 2,
-            entry["readable"]["y"] + entry["height"] / 2,
+    metrics = metrics or {}
+    rects = []
+    for entry in entries:
+        measured = metrics.get(entry["id"], {})
+        width = measured.get("width", entry["width"])
+        height = measured.get("height", entry["height"])
+        rects.append(
+            (
+                entry["id"],
+                entry["readable"]["x"] - width / 2,
+                entry["readable"]["y"] - height / 2,
+                entry["readable"]["x"] + width / 2,
+                entry["readable"]["y"] + height / 2,
+            )
         )
-        for entry in entries
-    ]
     found = []
     for i, a in enumerate(rects):
         for b in rects[i + 1 :]:
@@ -313,6 +338,223 @@ def overlaps(entries):
             if dx > 1 and dy > 1:
                 found.append((a[0], b[0], round(dx), round(dy)))
     return found
+
+
+def load_metrics():
+    """Medidas reales por id (ancho/alto). Vacío si el archivo no está."""
+    if not METRICS.exists():
+        return {}
+    data = json.loads(METRICS.read_text(encoding="utf-8"))
+    return {item["id"]: item for item in data.get("items", [])}
+
+
+def rect_overlap(a, b, margin):
+    """Solape de dos rectángulos sumando un aire extra alrededor (px)."""
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    ox = (aw + bw) / 2 + margin - abs(ax - bx)
+    oy = (ah + bh) / 2 + margin - abs(ay - by)
+    return ox, oy
+
+
+def forest_layout(entries, metrics):
+    """Despeina el layout legible y devuelve las posiciones finales.
+
+    Cada texto parte de su lugar en el bloque, recibe un empujón al azar y se
+    relaja: una atracción suave lo devuelve a su zona, la repulsión de
+    rectángulos le abre aire y el centro del mapa queda despejado. El azar es
+    fijo (FOREST_SEED), así que regenerar siempre da el mismo dibujo.
+    """
+    items = []
+    for entry in entries:
+        measured = metrics.get(entry["id"], {})
+        items.append(
+            {
+                "id": entry["id"],
+                "zone": entry["zone"],
+                "x": entry["readable"]["x"],
+                "y": entry["readable"]["y"],
+                "tx": entry["readable"]["x"],
+                "ty": entry["readable"]["y"],
+                "w": measured.get("width", entry["width"]),
+                "h": measured.get("height", entry["height"]),
+            }
+        )
+
+    min_x = min(i["x"] - i["w"] / 2 for i in items)
+    max_x = max(i["x"] + i["w"] / 2 for i in items)
+    min_y = min(i["y"] - i["h"] / 2 for i in items)
+    max_y = max(i["y"] + i["h"] / 2 for i in items)
+    map_center = ((min_x + max_x) / 2, (min_y + max_y) / 2)
+
+    rnd = random.Random(FOREST_SEED)
+    for item in items:
+        sigma = FOREST_SIGMA[item["zone"]]
+        item["x"] += rnd.gauss(0, sigma)
+        item["y"] += rnd.gauss(0, sigma)
+        item["rot"] = 0.0
+        # Cada texto pide un aire distinto: unos quedan pegados y otros dejan un
+        # claro alrededor. Algunos reciben un extra grande, como un hueco.
+        space = rnd.uniform(0.45, 1.85)
+        if rnd.random() < 0.15:
+            space += rnd.uniform(0.9, 1.7)
+        item["space"] = space
+        item["phase"] = rnd.uniform(0, 2 * math.pi)
+
+    def relax(moving_ids, steps, pull):
+        for step in range(steps):
+            for item in items:
+                if item["id"] not in moving_ids:
+                    continue
+                fx = (item["tx"] - item["x"]) * pull
+                fy = (item["ty"] - item["y"]) * pull
+                # pequeña oscilación orgánica
+                fx += math.sin(step * 0.035 + item["phase"]) * 0.3
+                fy += math.cos(step * 0.031 + item["phase"]) * 0.3
+
+                dx = item["x"] - map_center[0]
+                dy = item["y"] - map_center[1]
+                dist = math.hypot(dx, dy)
+                if dist < CENTER_CLEAR:
+                    push = (CENTER_CLEAR - dist) * 0.05
+                    fx += dx / max(1.0, dist) * push
+                    fy += dy / max(1.0, dist) * push
+
+                item["fx"] = fx
+                item["fy"] = fy
+
+            for i, a in enumerate(items):
+                for b in items[i + 1 :]:
+                    a_moving = a["id"] in moving_ids
+                    b_moving = b["id"] in moving_ids
+                    if not a_moving and not b_moving:
+                        continue
+                    if a["zone"] == b["zone"]:
+                        margin = 64 * (a["space"] + b["space"]) / 2
+                    else:
+                        margin = 150
+                    ox, oy = rect_overlap(
+                        (a["x"], a["y"], a["w"], a["h"]),
+                        (b["x"], b["y"], b["w"], b["h"]),
+                        margin,
+                    )
+                    if ox <= 0 or oy <= 0:
+                        continue
+                    if ox < oy:
+                        sx = 1 if a["x"] >= b["x"] else -1
+                        if a_moving:
+                            a["fx"] += sx * ox * 0.55
+                        if b_moving:
+                            b["fx"] -= sx * ox * 0.55
+                    else:
+                        sy = 1 if a["y"] >= b["y"] else -1
+                        if a_moving:
+                            a["fy"] += sy * oy * 0.55
+                        if b_moving:
+                            b["fy"] -= sy * oy * 0.55
+
+            for item in items:
+                if item["id"] not in moving_ids:
+                    continue
+                mx = max(-16, min(16, item.pop("fx")))
+                my = max(-16, min(16, item.pop("fy")))
+                item["x"] += mx
+                item["y"] += my
+
+    # Primera pasada: todas las zonas se despeinan a la vez.
+    relax({i["id"] for i in items}, FOREST_STEPS, 0.0040)
+
+    # Segunda pasada, solo literatura: su propio azar y A/M fijas como
+    # obstáculos, para que el desorden de L no mueva ni un píxel las otras dos.
+    rnd_lit = random.Random(FOREST_LITERATURE_SEED)
+    literature = [i for i in items if i["zone"] == "literatura"]
+    for item in literature:
+        item["x"] += rnd_lit.gauss(0, 360)
+        item["y"] += rnd_lit.gauss(0, 360)
+        space = rnd_lit.uniform(0.25, 1.45)
+        if rnd_lit.random() < 0.35:
+            space += rnd_lit.uniform(2.0, 5.0)
+        item["space"] = space
+    relax({i["id"] for i in literature}, FOREST_LITERATURE_STEPS, 0.0014)
+
+    # LA1 queda lejos de su subzona: lo apoyamos junto a LA4, en el hueco libre
+    # más cercano. El resto de los textos no se mueve.
+    la1 = next((i for i in items if i["id"] == "LA1"), None)
+    anchor = next((i for i in items if i["id"] == LA1_ANCHOR), None)
+    la1_from = (la1["x"], la1["y"]) if la1 else (0.0, 0.0)
+
+    if la1 and anchor:
+
+        def la1_free(x, y):
+            half_w, half_h = la1["w"] / 2, la1["h"] / 2
+            for other in items:
+                if other is la1:
+                    continue
+                margin = 48 if other["zone"] == la1["zone"] else 150
+                if (
+                    abs(x - other["x"]) < half_w + other["w"] / 2 + margin
+                    and abs(y - other["y"]) < half_h + other["h"] / 2 + margin
+                ):
+                    return False
+            return True
+
+        best = None
+        for gy in range(-700, 701, 25):
+            for gx in range(-900, 901, 25):
+                x = anchor["x"] + gx
+                y = anchor["y"] + gy
+                if not la1_free(x, y):
+                    continue
+                d = math.hypot(x - anchor["x"], y - anchor["y"])
+                if best is None or d < best[0]:
+                    best = (d, x, y)
+        if best:
+            la1["x"], la1["y"] = best[1], best[2]
+
+    # Normalizar al margen.
+    min_x = min(i["x"] - i["w"] / 2 for i in items)
+    max_x = max(i["x"] + i["w"] / 2 for i in items)
+    min_y = min(i["y"] - i["h"] / 2 for i in items)
+    max_y = max(i["y"] + i["h"] / 2 for i in items)
+    shift_x = MARGIN - min_x
+    shift_y = MARGIN - min_y
+    for item in items:
+        item["x"] += shift_x
+        item["y"] += shift_y
+
+    # Vista inicial: cada zona se comprime hacia su propio centro. El centro de
+    # literatura se calcula con LA1 en su lugar anterior para que el encuadre de
+    # entrada no cambie por la reubicación.
+    by_zone = {}
+    for item in items:
+        by_zone.setdefault(item["zone"], []).append(item)
+    zone_centers = {}
+    for zone, group in by_zone.items():
+        sum_x = sum(i["x"] for i in group)
+        sum_y = sum(i["y"] for i in group)
+        if zone == "literatura" and la1:
+            sum_x += la1_from[0] + shift_x - la1["x"]
+            sum_y += la1_from[1] + shift_y - la1["y"]
+        zone_centers[zone] = (sum_x / len(group), sum_y / len(group))
+    for item in items:
+        center = zone_centers[item["zone"]]
+        factor = OVERLAP_COMPRESSION[item["zone"]]
+        item["ox"] = center[0] + (item["x"] - center[0]) * factor
+        item["oy"] = center[1] + (item["y"] - center[1]) * factor
+
+    # Lienzo desde el contenido real (legible y superpuesto) más el margen.
+    all_x = []
+    all_y = []
+    for item in items:
+        for x, y in ((item["x"], item["y"]), (item["ox"], item["oy"])):
+            all_x += [x - item["w"] / 2, x + item["w"] / 2]
+            all_y += [y - item["h"] / 2, y + item["h"] / 2]
+    design = {
+        "width": int(math.ceil(max(all_x) - min(all_x) + 2 * MARGIN)),
+        "height": int(math.ceil(max(all_y) - min(all_y) + 2 * MARGIN)),
+        "background": "#000000",
+    }
+    return items, design
 
 
 def main():
@@ -420,55 +662,22 @@ def main():
                 "y": round(positions[entry["id"]][1], 1),
             }
 
-    # Vista inicial: cada zona se comprime hacia su propio centro, así los
-    # textos de una misma zona se pisan como láminas pero las tres zonas
-    # quedan separadas y el centro del mapa sigue libre.
-    for zone_name in ZONES:
-        items_of_zone = [e for e in entries if e["zone"] == zone_name]
-        if not items_of_zone:
-            continue
-        center_x = (
-            min(e["readable"]["x"] for e in items_of_zone)
-            + max(e["readable"]["x"] for e in items_of_zone)
-        ) / 2
-        center_y = (
-            min(e["readable"]["y"] for e in items_of_zone)
-            + max(e["readable"]["y"] for e in items_of_zone)
-        ) / 2
-        for entry in items_of_zone:
-            entry["overlap"] = {
-                "x": round(
-                    center_x + (entry["readable"]["x"] - center_x) * OVERLAP_COMPRESSION[zone_name], 1
-                ),
-                "y": round(
-                    center_y + (entry["readable"]["y"] - center_y) * OVERLAP_COMPRESSION[zone_name], 1
-                ),
-            }
-
-    # Lienzo: se calcula desde el contenido real (legible y superpuesto) más
-    # un margen, así crece solo cuando entran textos nuevos.
-    min_x = min(e["readable"]["x"] - e["width"] / 2 for e in entries)
-    max_x = max(e["readable"]["x"] + e["width"] / 2 for e in entries)
-    min_y = min(e["readable"]["y"] - e["height"] / 2 for e in entries)
-    max_y = max(e["readable"]["y"] + e["height"] / 2 for e in entries)
-    min_x = min(min_x, min(e["overlap"]["x"] - e["width"] / 2 for e in entries))
-    max_x = max(max_x, max(e["overlap"]["x"] + e["width"] / 2 for e in entries))
-    min_y = min(min_y, min(e["overlap"]["y"] - e["height"] / 2 for e in entries))
-    max_y = max(max_y, max(e["overlap"]["y"] + e["height"] / 2 for e in entries))
-
-    shift_x = MARGIN - min_x
-    shift_y = MARGIN - min_y
+    # Despeinado: del orden legible al bosque que publica el sitio.
+    metrics = load_metrics()
+    items, design = forest_layout(entries, metrics)
+    by_id = {item["id"]: item for item in items}
     for entry in entries:
-        entry["readable"]["x"] = round(entry["readable"]["x"] + shift_x, 1)
-        entry["readable"]["y"] = round(entry["readable"]["y"] + shift_y, 1)
-        entry["overlap"]["x"] = round(entry["overlap"]["x"] + shift_x, 1)
-        entry["overlap"]["y"] = round(entry["overlap"]["y"] + shift_y, 1)
-
-    design = {
-        "width": int(math.ceil(max_x - min_x + 2 * MARGIN)),
-        "height": int(math.ceil(max_y - min_y + 2 * MARGIN)),
-        "background": "#000000",
-    }
+        item = by_id[entry["id"]]
+        entry["readable"] = {"x": round(item["x"], 1), "y": round(item["y"], 1)}
+        entry["overlap"] = {"x": round(item["ox"], 1), "y": round(item["oy"], 1)}
+        entry["rotation"] = round(item["rot"], 2)
+    missing = [entry["id"] for entry in entries if entry["id"] not in metrics]
+    if missing:
+        print(
+            "  aviso: sin medidas del navegador "
+            + ", ".join(missing)
+            + " (se usa el alto estimado)"
+        )
 
     texts = []
     for index, entry in enumerate(entries):
@@ -481,6 +690,7 @@ def main():
             "z": 10 + index,
             "overlap": entry["overlap"],
             "readable": entry["readable"],
+            "rotation": entry["rotation"],
             "content": entry["content"],
             "author": entry["author"],
         }
@@ -501,7 +711,7 @@ def main():
     for zone_name, setup in ZONES.items():
         ids = [e["id"] for e in entries if e["zone"] == zone_name]
         print(f"  {setup['label']:10} {len(ids):2}  {' '.join(ids)}")
-    issues = overlaps(entries)
+    issues = overlaps(entries, metrics)
     if issues:
         print("  solapamientos estimados:")
         for a, b, dx, dy in issues:

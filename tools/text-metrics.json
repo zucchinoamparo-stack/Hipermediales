@@ -1,0 +1,205 @@
+{
+  "_note": "Altos y anchos medidos en el navegador (1440x900, device scale 1). build-data.py los usa para que el layout bosque no se solape al regenerar. Si falta un id, se estima el alto.",
+  "items": [
+    {
+      "id": "MU1",
+      "width": 320,
+      "height": 119
+    },
+    {
+      "id": "MU2",
+      "width": 320,
+      "height": 119
+    },
+    {
+      "id": "MA1",
+      "width": 320,
+      "height": 102
+    },
+    {
+      "id": "AM1",
+      "width": 460,
+      "height": 47.5
+    },
+    {
+      "id": "AM2",
+      "width": 460,
+      "height": 190
+    },
+    {
+      "id": "AM3",
+      "width": 460,
+      "height": 199.5
+    },
+    {
+      "id": "LL2",
+      "width": 320,
+      "height": 364.8
+    },
+    {
+      "id": "MU3",
+      "width": 320,
+      "height": 102
+    },
+    {
+      "id": "MU4",
+      "width": 320,
+      "height": 76.5
+    },
+    {
+      "id": "MA2",
+      "width": 320,
+      "height": 340
+    },
+    {
+      "id": "MA3",
+      "width": 320,
+      "height": 136
+    },
+    {
+      "id": "ML1",
+      "width": 320,
+      "height": 263.5
+    },
+    {
+      "id": "ML2",
+      "width": 320,
+      "height": 127.5
+    },
+    {
+      "id": "MA4",
+      "width": 320,
+      "height": 119
+    },
+    {
+      "id": "MA5",
+      "width": 320,
+      "height": 586.5
+    },
+    {
+      "id": "AU4",
+      "width": 520,
+      "height": 208
+    },
+    {
+      "id": "AU5",
+      "width": 520,
+      "height": 312
+    },
+    {
+      "id": "AU6",
+      "width": 520,
+      "height": 260
+    },
+    {
+      "id": "AU7",
+      "width": 520,
+      "height": 247
+    },
+    {
+      "id": "AU8",
+      "width": 520,
+      "height": 182
+    },
+    {
+      "id": "AU9",
+      "width": 520,
+      "height": 195
+    },
+    {
+      "id": "AU10",
+      "width": 520,
+      "height": 234
+    },
+    {
+      "id": "LA5",
+      "width": 330,
+      "height": 187.9
+    },
+    {
+      "id": "AU11",
+      "width": 520,
+      "height": 52
+    },
+    {
+      "id": "LU6",
+      "width": 320,
+      "height": 186.3
+    },
+    {
+      "id": "LA4",
+      "width": 320,
+      "height": 245.8
+    },
+    {
+      "id": "LA1",
+      "width": 320,
+      "height": 211.8
+    },
+    {
+      "id": "LU3",
+      "width": 320,
+      "height": 160.8
+    },
+    {
+      "id": "LA7",
+      "width": 320,
+      "height": 177.8
+    },
+    {
+      "id": "AU12",
+      "width": 520,
+      "height": 99.6
+    },
+    {
+      "id": "LU8",
+      "width": 320,
+      "height": 152.3
+    },
+    {
+      "id": "LA15",
+      "width": 320,
+      "height": 152.3
+    },
+    {
+      "id": "LU9",
+      "width": 320,
+      "height": 415.8
+    },
+    {
+      "id": "LU16",
+      "width": 320,
+      "height": 160.8
+    },
+    {
+      "id": "LU17",
+      "width": 320,
+      "height": 245.8
+    },
+    {
+      "id": "LU10",
+      "width": 320,
+      "height": 169.3
+    },
+    {
+      "id": "LU11",
+      "width": 320,
+      "height": 169.3
+    },
+    {
+      "id": "LU12",
+      "width": 320,
+      "height": 186.3
+    },
+    {
+      "id": "LU13",
+      "width": 320,
+      "height": 101.3
+    },
+    {
+      "id": "LL14",
+      "width": 320,
+      "height": 211.8
+    }
+  ]
+}
