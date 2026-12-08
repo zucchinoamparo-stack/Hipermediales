@@ -13,7 +13,7 @@
     config.lyricsSettle = 0.18;
   }
   if (!Number.isFinite(config.phraseBreathePeriod)) {
-    config.phraseBreathePeriod = 3.5;
+    config.phraseBreathePeriod = 5;
   }
   if (!Number.isFinite(config.phraseBreatheMin)) {
     config.phraseBreatheMin = 0.1;
@@ -59,6 +59,7 @@
     const category = data.categories[entry.category];
     const zone = (entry.theme || "").split("-")[0];
     const zoneFont = data.zoneFonts && data.zoneFonts[zone];
+    const lineHeight = entry.lineHeight || category.lineHeight;
     const el = document.createElement("div");
     el.className = "text";
     el.dataset.id = entry.id;
@@ -66,7 +67,7 @@
     el.style.fontFamily = zoneFont || category.fontFamily;
     el.style.fontSize = category.fontSize + "px";
     el.style.fontWeight = String(category.fontWeight);
-    el.style.lineHeight = category.lineHeight + "px";
+    el.style.lineHeight = lineHeight + "px";
     el.style.letterSpacing = category.letterSpacing;
     el.style.color = category.color;
     el.style.textTransform = category.textTransform;
@@ -125,7 +126,7 @@
       author.className = "text__author";
       author.textContent = entry.author;
       author.style.textAlign = "center";
-      author.style.marginTop = category.lineHeight * 2 + "px";
+      author.style.marginTop = lineHeight * 2 + "px";
       el.appendChild(author);
     }
 

@@ -372,7 +372,8 @@ window.TEXT_NETWORK = {
           "t": "¿qué haces? Andas\npor el jardín con estos aguaceros.",
           "u": true
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "MU3",
@@ -1099,7 +1100,8 @@ window.TEXT_NETWORK = {
           "t": "Hoy\nla muerte\nse acordó\nde esta casa.",
           "u": true
         }
-      ]
+      ],
+      "lineHeight": 11.4
     },
     {
       "id": "AU11",
@@ -1146,7 +1148,8 @@ window.TEXT_NETWORK = {
           "t": "si empiezas a andar todo el día\npreguntándote ¿estoy soñando?, ¿estoy soñando?, ¿estoy soñando?», ¿qué\ncrees que ocurrirá?",
           "u": true
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LA4",
@@ -1177,7 +1180,8 @@ window.TEXT_NETWORK = {
         {
           "t": " Podía llamar a la\nSecretaría del Menor, a la policía; tenía muchas\nopciones, pero primero quería que Miguel lo viera.\nQuería que supiera, que la ayudara: si Miguel\ncompartía la respon-sabilidad con ella y lograban hacer\nalgo por el chico, sentía que a lo\nmejor podían recuperar una parte de lo que\nhabían tenido, esos años de irse los fines\nde semana con el auto a cualquier parte,\na pueblos perdidos de la provincia, para comerse\nun buen asado y sacar fotos de las\ncasas antiguas, o los domingos de sexo con\nun colchón en el piso y la marihuana\ncurada con miel que cultivaba el hermano de\nsu marido."
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LA1",
@@ -1208,7 +1212,8 @@ window.TEXT_NETWORK = {
         {
           "t": ", pensó, y se lo repitió, yo puedo\nentrar en lo escondido, siempre pude, pero no\nsé si quiero vivir así, ¿mi papá vivió\nasí?"
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU3",
@@ -1239,7 +1244,8 @@ window.TEXT_NETWORK = {
         {
           "t": "\nEs posible pensar dos cosas distintas a la\nvez. Creer en los videntes, por ejemplo, y\nal mismo tiempo ser profundamente cínica sobre los\npoderes psíquicos. Quiero decir: estoy segura de que\nsi un colega me preguntara por mi investigación\nme burlaría de la idea de que yo\ncreo en todo ese sinsentido. Sé cómo funciona\nel lenguaje; cómo engaña y manipula. Sé lo\nque es la lectura en frío. Una de\nlas técnicas es el \"bombardeo\", en la cual\nel psíquico ofrece una cantidad enorme de información\ngeneral, observa las reacciones del sujeto y luego\nestrecha el alcance de su discurso, refinando sus\nafirmaciones originales de acuerdo con esas reacciones."
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LA7",
@@ -1270,7 +1276,8 @@ window.TEXT_NETWORK = {
         {
           "t": " Subo las escaleras y\nCarla sube detrás. Qué tan terrible será lo\nque sea que esté pasando como para que\ntu madre se anime al fin a entrar\na la casa."
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "AU12",
@@ -1343,7 +1350,8 @@ window.TEXT_NETWORK = {
         {
           "t": " de\nuna violenta carnicería de atroz carmesí."
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LA15",
@@ -1371,7 +1379,8 @@ window.TEXT_NETWORK = {
           "t": "tenía un\nsistema para domarlos: los amenazaba con un vigilante\nque los llevaría presos.",
           "u": true
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU9",
@@ -1402,7 +1411,8 @@ window.TEXT_NETWORK = {
         {
           "t": "\n\n¡Oh, Salomé, Salomé, danza por piedad!\n\nSALOMÉ:\n\n-¿Lo juras, tetrarca?\n\nHERODES:\n\n-Lo juro.\n\nSALOMÉ:\n\n-¿Todo cuanto yo pida, aunque sea la mitad\nde tu reino?\n\nHERODÍAS:\n\n-Hija mía, no bailes.\n\nHERODES:\n\n-Y hasta la mitad de mi reino. ¡Ah!\n¡Si se te antojase pedírmela! Estarías hermosísima de\nreina, extraordinariamente hermosa, Salomé. (A los demás) ¿Verdad\nque parecería muy bien en el solio? (Estremeciéndose)\n¡Ah!... Hace frío aquí. Sopla un viento helado\ny oigo... ¿Por qué oiré en el aire\nese aleteo? ¡Ah!, ¿por qué me persigue sin\ncesar?"
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU16",
@@ -1430,7 +1440,8 @@ window.TEXT_NETWORK = {
         {
           "t": " cuando esta se desparramaba\npor los condados de los alrededores. Las turbas,\nfrenéticas, se desbordaba ya no solo en la\ncarretera de Barnet, sino también en las de\nEdgware y Waltham Abbey, y en las del\neste que van a Southend y a Shoeburyness,\ny en las del sur del Támesis que\nconducen a Deal y a Broadstairs. Si en\naquella mañana de junio alguien hubiera ascendido en\nun globo por encima de Londres, bajo el\ncielo resplan-deciente, las carreteras que van al este\ny al norte surgiendo de entre la infinita\nconfusión de las calles, le hubiesen parecido líneas\nblancas punteadas de negro por los innumerables fugitivos."
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU17",
@@ -1461,7 +1472,8 @@ window.TEXT_NETWORK = {
         {
           "t": " Como si un precepto tácito ordenara al\nmundo que lo dejaran vivir solo.\nSubieron juntos la falda de la colina, hasta\nllegar a un claro donde el cielo era\nsurcado por el vuelo de decenas de pájaros\ncon grandes alas azules.\n-La gente de aquí mira cómo vuelan y\nen su vuelo lee el futuro. Dijo Hara\nKei.\n-Cuando era niño, mi padre me llevó a\nun lugar como este, me puso en la\nmano su arco y me ordenó tirarle a\nuno. Lo hice y un gran pájaro de\nalas azules se precipitó al suelo, como una\npiedra muerta. Lee el vuelo de tu flecha\nsi quieres saber tu futuro, me dijo mi\npadre.\nVolaban lentamente, subiendo y bajando en el cielo,\ncomo si quisieran borrarlo, meticulosamente, con sus alas."
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU10",
@@ -1492,7 +1504,8 @@ window.TEXT_NETWORK = {
         {
           "t": " siempre adorables. Reparé en una\njoven dama, vestida con magnificencia pero con máscara,\nque parecía estar observando a mi pupila con\nextraordinario interés. La había visto al comienzo de\nla velada, en el gran salón, y otra\nvez, durante unos minutos, paseando cerca de nosotros\nen la terraza, bajo los ventanales del castillo,\nigualmente atenta. Otra dama también enmascarada, vestida con\nexquisita gravedad y con aire majestuoso, como una\npersona de rango, la acompañaba en todo momento.\nDe no haber llevado máscara la joven, habría\npodido, por supuesto, estar más seguro acerca de\nsi realmente estaba observando a mi pobre niña."
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU11",
@@ -1523,7 +1536,8 @@ window.TEXT_NETWORK = {
         {
           "t": " con mis propias jarreteras y\nfaltó poco para que también esta vez venciera\nla ley del más fuerte sobre el derecho\ndel más débil, como siempre, si la excitación\nde Saint-Val, aumentada al máximo por la visión\nde mi sexo y por la fuerza que\nhizo al intentar separar mis muslos apretados, no\nse hubiera convertido de repente y por suerte\nen un profundo desmayo. Con un espasmo cayó\nal suelo y sus excesivas fuerzas juveniles, todavía\nno experimentadas,"
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU12",
@@ -1551,7 +1565,8 @@ window.TEXT_NETWORK = {
         {
           "t": " me\nconvencisteis con vuestros juramentos, mi inclinación apasionada me\nsedujo y el resultado de estos comienzos tan\nagradables y tan felices son lágrimas, suspiros y\nuna muerte funesta, sin que yo pueda hacer\nnada para remediarlo. Es verdad que al amaros\nhe gozado de placeres muy sorprendentes, pero me\ncuestan extraños dolores y son extremos todos los\nsentimientos que suscitáis en mí. Si yo me\nhubiera resistido con obstinación a vuestro amor, si\nos hubiera dado algún motivo de pesar y\nde celos para inflamaros más, si vos hubierais\nnotado alguna actitud artificiosa en mi conducta, si\nen fin yo hubiera querido oponer mi razón\n(aunque mis esfuerzos habrían sido inútiles) a la\ninclinación natural que tengo hacia vos y de\nla cual vos me hicisteis percatar enseguida, podríais\ncastigarme severamente y serviros de vuestro poder"
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LU13",
@@ -1582,7 +1597,8 @@ window.TEXT_NETWORK = {
         {
           "t": ". Pero nada\nera más espantoso que su risa. (Resumo: el\ncastillo medieval; la sala de torturas; las tiernas\nmuchachas; las viejas y horrendas sirvientas; la hermosa\nalucinada riendo desde su maldito éxtasis provocado por\nel sufrimiento ajeno.)"
         }
-      ]
+      ],
+      "lineHeight": 10.2
     },
     {
       "id": "LL14",
@@ -1613,7 +1629,8 @@ window.TEXT_NETWORK = {
         {
           "t": " A lo sumo, se puede\ndormir un rato más, entre el ruido de\nla ducha del vecino, del ascensor cargado de\nniños (los niños están sueltos los domingos, y\nnadie sabe qué puede ocurrir con tanta explosión\nde hormonas) o del teléfono, que siempre suena\npara anunciar la visita ritual de los suegros,\nun aniversario olvidado o la enfermedad de la\ntía abuela que, entre otras cosas, ya tiene\nochenta años. El peso de la realidad, eso\nes el domingo: cuando uno tiene la irremediable\ncomprobación de que el apartamento es pequeño para\ncuatro personas, de que la falta de espacio\ncrea hostilidad (o la manifiesta), de que se\npuede comer paella o cordero al horno, de\nque si se va al cine con el\nmarido una se siente sola, pero si se\nva al cine sola, se siente sola"
         }
-      ]
+      ],
+      "lineHeight": 10.2
     }
   ],
   "zoneFonts": {

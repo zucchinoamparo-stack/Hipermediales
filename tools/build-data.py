@@ -102,6 +102,12 @@ ZONE_FONTS = {
     "academia": "'Sofia Sans Condensed', 'Roboto Slab', serif",
 }
 
+# La literatura lleva más aire entre líneas para que el subrayado no pise el
+# renglón siguiente. Se aplica sobre el interlineado de la categoría.
+ZONE_LINE_SCALE = {
+    "literatura": 1.2,
+}
+
 # Alto extra de la autoría al pie: dos líneas en blanco más la línea del nombre.
 
 
@@ -357,7 +363,7 @@ def wrap_words(text, per_line=WORDS_PER_LINE):
     return "\n".join(out)
 
 
-def estimate_height(text, category, width, has_author=False):
+def estimate_height(text, category, width, has_author=False, line_height=None):
     """Alto aproximado del bloque, para reservar lugar sin solapamientos.
 
     No reemplaza la medición del navegador: sobreestima un poco a propósito
@@ -365,7 +371,7 @@ def estimate_height(text, category, width, has_author=False):
     """
     style = CATEGORIES[category]
     size = style["fontSize"]
-    line_height = style["lineHeight"]
+    leading = line_height or style["lineHeight"]
     anton = style["fontFamily"].startswith("'Anton'")
     char_width = size * (0.50 if anton else 0.55) * 1.06
     per_line = max(6, int(width / char_width))
@@ -375,10 +381,16 @@ def estimate_height(text, category, width, has_author=False):
             lines += 1
         else:
             lines += max(1, math.ceil(len(raw) / per_line))
-    total = lines * line_height
+    total = lines * leading
     if has_author:
-        total += 2 * line_height + 10
+        total += 2 * leading + 10
     return total
+
+
+def line_height_for(zone_name, category):
+    """Interlineado final del texto, con el aire extra de su zona."""
+    base = CATEGORIES[category]["lineHeight"]
+    return round(base * ZONE_LINE_SCALE.get(zone_name, 1), 1)
 
 
 def pack_rows(items, x0, y_bottom, span):
@@ -752,6 +764,7 @@ def main():
         # pueda destacar sin perder el resto del texto: negritas en academia,
         # frases subrayadas en literatura (que respiran al hacer zoom).
         zone_name = zone_for(text_id)
+        line_height = line_height_for(zone_name, category)
         raw_value = raw_values.get(text_id)
         bold_spans = []
         underline_spans = []
@@ -773,7 +786,11 @@ def main():
                 "subzone": subzone_for(text_id),
                 "lyrics": is_lyrics(text_id),
                 "width": width,
+                # El alto de layout conserva el interlineado de la categoría:
+                # el aire extra de literatura es visual y no debe mover el
+                # bosque aprobado (las zonas A y M quedan fijas).
                 "height": estimate_height(shown, category, width, bool(author)),
+                "lineHeight": line_height,
                 "content": wrapped,
                 "content_raw": content,
                 "verse_lines": verse_lines,
@@ -847,6 +864,8 @@ def main():
         }
         if entry["runs"]:
             item["runs"] = entry["runs"]
+        if entry["lineHeight"] != CATEGORIES[entry["category"]]["lineHeight"]:
+            item["lineHeight"] = entry["lineHeight"]
         if entry["lyrics"]:
             item["lines"] = entry["verse_lines"] or readable_lines(entry["content_raw"])
         texts.append(item)
