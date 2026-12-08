@@ -126,9 +126,10 @@ body.is-zoomed .text__bold {
   font-weight: 700;
 }
 
-/* Frases subrayadas en el Excel (literatura): la línea queda siempre visible
-   y su color se anima por JS para que respiren al hacer zoom. */
+/* Frases subrayadas en el Excel (literatura): en rojo, con la línea siempre
+   visible; su color se anima por JS para que respiren al hacer zoom. */
 .text__u {
+  color: #a85050;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;

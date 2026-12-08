@@ -12,7 +12,7 @@ window.NETWORK_CONFIG = {
   focusRadius: 170,
   focusOpacity: 0.08,
   zoomDimOpacity: 0.15,
-  phraseBreathePeriod: 1,
+  phraseBreathePeriod: 2,
   phraseBreatheMin: 0.1,
   phraseBreatheFocusedMin: 0.55,
   focusStart: 0.85,

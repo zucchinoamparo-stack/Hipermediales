@@ -2,13 +2,18 @@
   const config = window.NETWORK_CONFIG;
   const data = window.TEXT_NETWORK;
 
+  // Las frases subrayadas de literatura usan el rojo de la categoría C.
+  const phraseRgb = data.categories.C
+    ? hexToRgb(data.categories.C.color)
+    : [168, 80, 80];
+
   // Valor nuevo con default propio: si el navegador tiene cacheada una
   // versión anterior de config.js, la app sigue funcionando igual.
   if (!Number.isFinite(config.lyricsSettle)) {
     config.lyricsSettle = 0.18;
   }
   if (!Number.isFinite(config.phraseBreathePeriod)) {
-    config.phraseBreathePeriod = 1;
+    config.phraseBreathePeriod = 2;
   }
   if (!Number.isFinite(config.phraseBreatheMin)) {
     config.phraseBreatheMin = 0.1;
@@ -493,11 +498,11 @@
           item.phraseAlpha = phraseAlpha;
           const color =
             "rgba(" +
-            item.rgb[0] +
+            phraseRgb[0] +
             ", " +
-            item.rgb[1] +
+            phraseRgb[1] +
             ", " +
-            item.rgb[2] +
+            phraseRgb[2] +
             ", " +
             phraseAlpha +
             ")";
