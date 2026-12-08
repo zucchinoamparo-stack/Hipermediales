@@ -7,6 +7,15 @@
   if (!Number.isFinite(config.lyricsSettle)) {
     config.lyricsSettle = 0.18;
   }
+  if (!Number.isFinite(config.phraseBreathePeriod)) {
+    config.phraseBreathePeriod = 1;
+  }
+  if (!Number.isFinite(config.phraseBreatheMin)) {
+    config.phraseBreatheMin = 0.1;
+  }
+  if (!Number.isFinite(config.phraseBreatheFocusedMin)) {
+    config.phraseBreatheFocusedMin = 0.55;
+  }
   const stage = document.getElementById("stage");
   const world = document.getElementById("world");
   const debugPanel = document.getElementById("debug");
@@ -71,21 +80,30 @@
       alpha: 1,
       paintedAlpha: 1,
       lyrics: null,
-      lyricIndex: 0
+      lyricIndex: 0,
+      phrases: [],
+      phrasePhase: phaseFor(entry.id),
+      phraseAlpha: -1
     };
 
     if (entry.lyrics) {
       el.classList.add("has-lyrics");
       buildLyrics(item, entry.lines || entry.content.split("\n"));
     } else if (entry.runs && entry.runs.length) {
-      // Textos con negritas: cada tramo va en su propio nodo. En la vista
-      // general se ven igual que el resto; al hacer zoom el tramo en negrita
-      // recupera peso y opacidad plena.
+      // Textos con formatos del Excel: cada tramo va en su propio nodo. En la
+      // vista general se ven igual que el resto; al hacer zoom las negritas
+      // recuperan peso y opacidad plena, y los subrayados respiran.
       const fragment = document.createDocumentFragment();
       entry.runs.forEach(function (run) {
-        if (run.b) {
+        if (run.b || run.u) {
           const span = document.createElement("span");
-          span.className = "text__bold";
+          if (run.b) {
+            span.classList.add("text__bold");
+          }
+          if (run.u) {
+            span.classList.add("text__u");
+            item.phrases.push(span);
+          }
           span.textContent = run.t;
           fragment.appendChild(span);
         } else {
@@ -393,6 +411,16 @@
     return [(number >> 16) & 255, (number >> 8) & 255, number & 255];
   }
 
+  // Fase estable por texto: las frases subrayadas respiran desfasadas entre
+  // bloques, pero cada bloque conserva siempre el mismo punto del ciclo.
+  function phaseFor(id) {
+    let hash = 0;
+    for (let i = 0; i < id.length; i += 1) {
+      hash = (hash * 31 + id.charCodeAt(i)) % 1000;
+    }
+    return hash / 1000;
+  }
+
   let zoomedClass = false;
 
   function zoomProgress() {
@@ -413,10 +441,15 @@
 
   // Con el zoom, todo el bosque baja de intensidad; las palabras en negrita
   // quedan a plena opacidad. Al enfocar un texto, el resto baja todavía más.
+  // Las frases subrayadas de literatura respiran fuera de esa atenuación: su
+  // color se anima aparte para que sigan visibles incluso cuando el bloque se
+  // apaga, y al enfocar su texto respiran más suave para no molestar la lectura.
   function updateOpacity(dt) {
     const dim = dimProgress();
     const base = lerp(1, config.zoomDimOpacity, dim);
     const k = 1 - Math.pow(1 - config.smoothing, dt * 60);
+    const clock = performance.now() / 1000;
+    const period = Math.max(config.phraseBreathePeriod, 0.1);
 
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i];
@@ -440,6 +473,38 @@
           ", " +
           alpha +
           ")";
+      }
+
+      if (item.phrases.length) {
+        const focused = item.data.id === activeId;
+        const floor = focused
+          ? config.phraseBreatheFocusedMin
+          : config.phraseBreatheMin;
+        const center = (1 + floor) / 2;
+        const amplitude = (1 - floor) / 2;
+        const wave =
+          center +
+          amplitude *
+            Math.cos((clock / period + item.phrasePhase) * Math.PI * 2);
+        // La respiración gana profundidad a la par del atenuado; en la vista
+        // general la frase queda fija a plena opacidad.
+        const phraseAlpha = Math.round((1 + (wave - 1) * dim) * 1000) / 1000;
+        if (phraseAlpha !== item.phraseAlpha) {
+          item.phraseAlpha = phraseAlpha;
+          const color =
+            "rgba(" +
+            item.rgb[0] +
+            ", " +
+            item.rgb[1] +
+            ", " +
+            item.rgb[2] +
+            ", " +
+            phraseAlpha +
+            ")";
+          for (let j = 0; j < item.phrases.length; j += 1) {
+            item.phrases[j].style.color = color;
+          }
+        }
       }
     }
 

@@ -182,45 +182,62 @@ def normalize(text):
 
 
 def rich_runs(value):
-    """Tramos (texto, negrita) del valor de una celda, con su formato."""
+    """Tramos (texto, negrita, subrayado) del valor de una celda, con formato."""
     if isinstance(value, CellRichText):
         runs = []
         for block in value:
             if isinstance(block, TextBlock):
-                bold = bool(block.font is not None and block.font.b)
-                runs.append((block.text, bold))
+                font = block.font
+                bold = bool(font is not None and font.b)
+                underline = bool(font is not None and font.u)
+                runs.append((block.text, bold, underline))
             else:
-                runs.append((str(block), False))
+                runs.append((str(block), False, False))
         return runs
-    return [(str(value or ""), False)]
+    return [(str(value or ""), False, False)]
 
 
-def bold_spans(value, content):
-    """Intervalos [inicio, fin) del texto normalizado que van en negrita.
+def visible_stream(text):
+    """Texto sin espacios y la posición original de cada carácter visible.
 
-    El Excel reparte las negritas en tramos sueltos; se ubican en el texto ya
-    normalizado buscando cada tramo en orden, así los saltos de línea y las
-    tabulaciones no corren los índices.
+    El corte a 8 palabras solo mueve los espacios (agrega saltos de línea y
+    colapsa los existentes), así que comparar los caracteres visibles permite
+    ubicar un tramo del Excel en el texto ya cortado.
+    """
+    chars = []
+    positions = []
+    for index, char in enumerate(text):
+        if not char.isspace():
+            chars.append(char)
+            positions.append(index)
+    return "".join(chars), positions
+
+
+def format_spans(value, content, attribute):
+    """Intervalos [inicio, fin) del texto normalizado con el formato pedido.
+
+    `attribute` es "b" (negrita) o "u" (subrayado). El Excel reparte los
+    formatos en tramos sueltos; se ubican en el texto ya normalizado buscando
+    cada tramo en orden, sin que los saltos de línea corran los índices.
     """
     if not isinstance(value, CellRichText):
         return []
 
-    spans = []
+    stream, positions = visible_stream(content)
     cursor = 0
-    for text, bold in rich_runs(value):
-        if not bold:
+    spans = []
+    for text, bold, underline in rich_runs(value):
+        wanted = bold if attribute == "b" else underline
+        if not wanted:
             continue
-        core = text.strip()
+        core = "".join(char for char in text if not char.isspace())
         if not core:
             continue
-        start = content.find(core, cursor)
-        if start < 0:
-            core = core.replace("\xa0", " ")
-            start = content.find(core, cursor)
-        if start < 0:
+        at = stream.find(core, cursor)
+        if at < 0:
             continue
-        spans.append((start, start + len(core)))
-        cursor = start + len(core)
+        spans.append((positions[at], positions[at + len(core) - 1] + 1))
+        cursor = at + len(core)
 
     merged = []
     for start, end in spans:
@@ -231,17 +248,55 @@ def bold_spans(value, content):
     return merged
 
 
-def split_runs(content, spans):
-    """Convierte el texto y sus intervalos en tramos listos para el navegador."""
+def remap_spans(spans, source, target):
+    """Lleva intervalos de `source` a `target` (mismo texto sin espacios)."""
+    if not spans or source == target:
+        return spans
+
+    _, source_positions = visible_stream(source)
+    _, target_positions = visible_stream(target)
+    if len(source_positions) != len(target_positions):
+        return []
+
+    def to_target(index, is_end=False):
+        count = 0
+        while count < len(source_positions) and source_positions[count] < index:
+            count += 1
+        if is_end:
+            return target_positions[count - 1] + 1 if count else 0
+        if count >= len(target_positions):
+            return len(target)
+        return target_positions[count]
+
+    return [(to_target(start), to_target(end, True)) for start, end in spans]
+
+
+def styled_runs(content, bold=(), underline=()):
+    """Tramos listos para el navegador, con negrita y subrayado a la vez."""
+    cuts = {0, len(content)}
+    for spans in (bold, underline):
+        for start, end in spans:
+            cuts.add(start)
+            cuts.add(end)
+    cuts = sorted(cuts)
+
     runs = []
-    position = 0
-    for start, end in spans:
-        if start > position:
-            runs.append({"t": content[position:start], "b": False})
-        runs.append({"t": content[start:end], "b": True})
-        position = end
-    if position < len(content):
-        runs.append({"t": content[position:], "b": False})
+    for start, end in zip(cuts, cuts[1:]):
+        if end <= start:
+            continue
+        run = {"t": content[start:end]}
+        if any(a <= start and end <= b for a, b in bold):
+            run["b"] = True
+        if any(a <= start and end <= b for a, b in underline):
+            run["u"] = True
+        if (
+            runs
+            and runs[-1].get("b") == run.get("b")
+            and runs[-1].get("u") == run.get("u")
+        ):
+            runs[-1]["t"] += run["t"]
+        else:
+            runs.append(run)
     return runs
 
 
@@ -693,19 +748,28 @@ def main():
         # Los textos de música se muestran como versos (modo letra), no con el
         # corte a 8 palabras: el alto se estima sobre lo que realmente se ve.
         shown = "\n".join(verse_lines) if verse_lines else wrapped
-        # Las negritas del Excel (hoy solo en academia) viajan como tramos para
-        # que el navegador las pueda destacar sin perder el resto del formato.
-        bold_runs = []
-        if zone_for(text_id) == "academia":
-            spans = bold_spans(raw_values.get(text_id), wrapped)
-            if spans:
-                bold_runs = split_runs(wrapped, spans)
+        # Los formatos del Excel viajan como tramos para que el navegador los
+        # pueda destacar sin perder el resto del texto: negritas en academia,
+        # frases subrayadas en literatura (que respiran al hacer zoom).
+        zone_name = zone_for(text_id)
+        raw_value = raw_values.get(text_id)
+        bold_spans = []
+        underline_spans = []
+        if zone_name == "academia":
+            bold_spans = format_spans(raw_value, content, "b")
+        elif zone_name == "literatura":
+            underline_spans = remap_spans(
+                format_spans(raw_value, content, "u"), content, wrapped
+            )
+        runs = []
+        if bold_spans or underline_spans:
+            runs = styled_runs(wrapped, bold_spans, underline_spans)
         entries.append(
             {
                 "id": text_id,
                 "category": category,
                 "theme": theme_for(text_id),
-                "zone": zone_for(text_id),
+                "zone": zone_name,
                 "subzone": subzone_for(text_id),
                 "lyrics": is_lyrics(text_id),
                 "width": width,
@@ -713,7 +777,7 @@ def main():
                 "content": wrapped,
                 "content_raw": content,
                 "verse_lines": verse_lines,
-                "bold_runs": bold_runs,
+                "runs": runs,
                 "author": author,
             }
         )
@@ -781,8 +845,8 @@ def main():
             "content": entry["content"],
             "author": entry["author"],
         }
-        if entry["bold_runs"]:
-            item["runs"] = entry["bold_runs"]
+        if entry["runs"]:
+            item["runs"] = entry["runs"]
         if entry["lyrics"]:
             item["lines"] = entry["verse_lines"] or readable_lines(entry["content_raw"])
         texts.append(item)
@@ -809,8 +873,13 @@ def main():
             print(f"    {a} / {b}  ({dx}×{dy} px)")
     else:
         print("  sin solapamientos estimados")
-    with_bold = [e["id"] for e in entries if e["bold_runs"]]
+    with_bold = [e["id"] for e in entries if any(r.get("b") for r in e["runs"])]
+    with_underline = [e["id"] for e in entries if any(r.get("u") for r in e["runs"])]
     print(f"  negritas del Excel en {len(with_bold)} textos: {' '.join(with_bold)}")
+    print(
+        f"  subrayados del Excel en {len(with_underline)} textos: "
+        f"{' '.join(with_underline)}"
+    )
 
 
 if __name__ == "__main__":

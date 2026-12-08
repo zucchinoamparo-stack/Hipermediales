@@ -48,7 +48,8 @@ El origen es una planilla Excel (`dataset.xlsx`, columna 1 = id, 2 = categoría,
 - categoría y estilo tipográfico de cada texto;
 - su zona y subzona, derivadas del prefijo del id (ver *Zonas, subzonas y prefijos*);
 - una posición en el layout legible, generada por zona, subzona y número; la vista inicial sale de comprimir ese mismo layout hacia el centro;
-- las líneas de letra de los textos de música (`/` separa versos, `//` separa estrofas).
+- las líneas de letra de los textos de música (`/` separa versos, `//` separa estrofas);
+- los tramos con formato del Excel: negritas en academia y frases subrayadas en literatura.
 
 Para regenerarlo hace falta Python 3 con `openpyxl`:
 
@@ -102,7 +103,9 @@ Basta con sumar la fila al Excel y volver a correr el script. El texto entra en 
 
 `B-long` es la variante de los textos B largos (más de 400 caracteres): mantiene el gesto display pero en un cuerpo que se puede leer dentro del mapa.
 
-La zona de academia reemplaza la fuente de su categoría por **Sofia Sans Condensed** (mismo cuerpo, interlineado, color y mayúsculas) y respeta las palabras en negrita del Excel: al hacer zoom el resto del texto baja a 35 % y las negritas quedan a plena opacidad; al enfocar un texto, el resto baja a 22 % y sus negritas siguen visibles. En la vista general no se distinguen.
+La zona de academia reemplaza la fuente de su categoría por **Sofia Sans Condensed** (mismo cuerpo, interlineado, color y mayúsculas) y respeta las palabras en negrita del Excel: al hacer zoom el resto del texto baja a 15 % y las negritas quedan a plena opacidad; al enfocar un texto, el resto baja a 8 % y sus negritas siguen visibles. En la vista general no se distinguen.
+
+La zona de literatura respeta las **frases subrayadas** del Excel: la línea de subrayado se ve siempre y, al hacer zoom, las frases respiran con un fade in/out de 1 segundo entre 100 % y 10 %, desfasadas por texto, mientras el resto del bloque se atenúa. Al enfocar un texto, su propia frase respira más suave (100 % ↔ 55 %) y las frases de los demás mantienen el efecto completo.
 
 ## Parámetros de desarrollo
 

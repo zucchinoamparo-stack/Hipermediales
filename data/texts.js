@@ -167,24 +167,21 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "la resonancia no es solo un ",
-          "b": false
+          "t": "la resonancia no es solo un "
         },
         {
           "t": "canal e",
           "b": true
         },
         {
-          "t": "s un medio es la expresión de lo sensible, la prueba de que  las cosas están ahí  lo que se transmite en la vibracion por imitación, en la traslacion análoga y ¿perfecta? de las cosas y su pasaje por el cuerpo lleva a una armonia o a una compresión distinta de las cosas. podríamos decir que es ",
-          "b": false
+          "t": "s un medio es la expresión de lo sensible, la prueba de que  las cosas están ahí  lo que se transmite en la vibracion por imitación, en la traslacion análoga y ¿perfecta? de las cosas y su pasaje por el cuerpo lleva a una armonia o a una compresión distinta de las cosas. podríamos decir que es "
         },
         {
           "t": "en la resonancia que el sonido posee un cuerpo , posee de posesión, el fantasma que toma cuerpo para acercarse a nosotros",
           "b": true
         },
         {
-          "t": " para que lo podamos comprender, para hacerse escuchar. Necesita tomar otro cuerpo para poder ser oído.",
-          "b": false
+          "t": " para que lo podamos comprender, para hacerse escuchar. Necesita tomar otro cuerpo para poder ser oído."
         }
       ]
     },
@@ -208,32 +205,39 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "Algo así aparece cuando se muere alguien cercano\nqueda resonando en nuestro alrededor\nmucho ",
-          "b": false
+          "t": "Algo así aparece cuando se muere alguien cercano\nqueda resonando en nuestro alrededor",
+          "b": true
+        },
+        {
+          "t": "\nmucho "
         },
         {
           "t": "más cerca y presente que cuando vivía",
           "b": true
         },
         {
-          "t": "\nde repente está pegado a nosotros\nuna presencia constante y desconcertante\nes nuestro cuerpo el que lo resuena?\npor qué ese momento termina?\nserá que, como toda onda, ",
-          "b": false
+          "t": "\nde repente está pegado a nosotros\nuna presencia constante y desconcertante\nes nuestro cuerpo el que lo resuena?\npor qué ese momento termina?\nserá que, como toda onda, "
         },
         {
           "t": "al desaparecer la fuente esa energía se va disipando",
           "b": true
         },
         {
-          "t": "?\na más cercano el muerto\nmás fuerte su impacto en nosotros\nmás vibra desde nuestro cuerpo\nmás dura esa resonancia que nos rodea\nesa presencia\nque nunca se va del todo\npero pierde fuerza y forma\npasa de resonar a reverberar en el espacio\na ir ",
-          "b": false
+          "t": "?\na más cercano el muerto\nmás fuerte su impacto en nosotros\nmás vibra desde nuestro cuerpo\nmás dura esa resonancia que nos rodea\n"
+        },
+        {
+          "t": "esa presencia\nque nunca se va del todo",
+          "b": true
+        },
+        {
+          "t": "\npero pierde fuerza y forma\npasa de resonar a reverberar en el espacio\na ir "
         },
         {
           "t": "perdiendo lentamente con cada rebote un poco de su forma original",
           "b": true
         },
         {
-          "t": "\na ir convirtiéndose en otra cosa\nque más tiene que ver con nosotros y el espacio en el que lo ponemos\nque con su fuente",
-          "b": false
+          "t": "\na ir convirtiéndose en otra cosa\nque más tiene que ver con nosotros y el espacio en el que lo ponemos\nque con su fuente"
         }
       ]
     },
@@ -257,56 +261,49 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "El fetiche es originalmente un objeto de poderes ficticios. ",
-          "b": false
+          "t": "El fetiche es originalmente un objeto de poderes ficticios. "
         },
         {
           "t": "Su uso, tanto del término como del objeto, le ha ido confiriendo una amplia gama de poderes q",
           "b": true
         },
         {
-          "t": "ue van desde el de simple amuleto o talismán hasta poderes exclusivamente divinos. ",
-          "b": false
+          "t": "ue van desde el de simple amuleto o talismán hasta poderes exclusivamente divinos. "
         },
         {
           "t": "El fetiche no tiene fuerza por sí mismo,",
           "b": true
         },
         {
-          "t": " sólo es el soporte material que el hombre ha fijado en él mediante ritos y sustancias. El fetiche encarna una mezcla de magia, superstición y religiosidad. Muchas poblaciones nativas del África del oeste le llaman juju. (...) Estas figuras se utilizan para obtener la protección personal, de la familia y de los pueblos, alejar a los malos espíritus del poblado, atraer la lluvia, alejar las enfermedades, lograr la curación o como remedio terapéutico, entre otras muchas finalidades.”\nEl fetiche religioso, o sexual al que estamos acostumbrado es lo mismo, ",
-          "b": false
+          "t": " sólo es el soporte material que el hombre ha fijado en él mediante ritos y sustancias. El fetiche encarna una mezcla de magia, superstición y religiosidad. Muchas poblaciones nativas del África del oeste le llaman juju. (...) Estas figuras se utilizan para obtener la protección personal, de la familia y de los pueblos, alejar a los malos espíritus del poblado, atraer la lluvia, alejar las enfermedades, lograr la curación o como remedio terapéutico, entre otras muchas finalidades.”\nEl fetiche religioso, o sexual al que estamos acostumbrado es lo mismo, "
         },
         {
           "t": "un crucifijo o una bombacha no tienen valor fetichista por su mero valor estético,",
           "b": true
         },
         {
-          "t": " porque es de marmol o de plástico o de encaje, sino porque ",
-          "b": false
+          "t": " porque es de marmol o de plástico o de encaje, sino porque "
         },
         {
           "t": "con nuestro deseo hacemos que encarnen el sacrificio de jesucristo,",
           "b": true
         },
         {
-          "t": " su dolor, la tortura o la fuente principal de los placeres sexuales.\nLos materiales son esenciales para el fetiche y la  biografía de los objetos y la persona que los elige es lo que los designa como tal.\nEn la novela ",
-          "b": false
+          "t": " su dolor, la tortura o la fuente principal de los placeres sexuales.\nLos materiales son esenciales para el fetiche y la  biografía de los objetos y la persona que los elige es lo que los designa como tal.\nEn la novela "
         },
         {
           "t": "Crash de Ballard",
           "b": true
         },
         {
-          "t": " seguimos la historia de un grupo de fetichistas cuya obsesión gira alrededor de los autos, y en particular los choques de autos. En la novela los materiales del auto, la palanca de cambios, el parabrisas roto, la chapa abollada, el tapizado de los asientos y las secuelas físicas de los accidentes son el material que encarna los deseos sexuales de los personajes. Pero no esta no es una simple elección estética, el auto se convierte en el fetiche despues de vivir en carne propia un accidente\n¨ La ",
-          "b": false
+          "t": " seguimos la historia de un grupo de fetichistas cuya obsesión gira alrededor de los autos, y en particular los choques de autos. En la novela los materiales del auto, la palanca de cambios, el parabrisas roto, la chapa abollada, el tapizado de los asientos y las secuelas físicas de los accidentes son el material que encarna los deseos sexuales de los personajes. Pero no esta no es una simple elección estética, el auto se convierte en el fetiche despues de vivir en carne propia un accidente\n¨ La "
         },
         {
           "t": "posición de las manos en el volante y el acelerador, los dedos enfermizos que se volvían apuntando a los pechos, eran elementos de un rito masturbatorio estilizado",
           "b": true
         },
         {
-          "t": ". La cara enérgica de ángulos desencajados parecía parodiar los tableros deformados del coche, como si supiera que estos instrumentos retorcidos apuntaban a una accesible antología de depravaciones, claves de una vertiginosa sexualidad. ¨ (pag. 118, minotauro, 1984)",
-          "b": false
+          "t": ". La cara enérgica de ángulos desencajados parecía parodiar los tableros deformados del coche, como si supiera que estos instrumentos retorcidos apuntaban a una accesible antología de depravaciones, claves de una vertiginosa sexualidad. ¨ (pag. 118, minotauro, 1984)"
         }
       ]
     },
@@ -327,7 +324,55 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "La hija del diablo se casa. No sabíamos\nsi ir o no ir. En casa resolvieron\nno ir. Ella paseaba con la trenza brillando\ncomo un vidrio al sol. Vestido celeste. Y\nlas pezuñas delicadísimas, cinceladas y de platino. Con\nlos ojos un poco redondos, insondables, se paraba\nfrente a cada uno, como publicitando, invitando, o,\nconsciente e inconscientemente, amenazando. La hija del diablo\nse casa. Cerraron las puertas de mi casa.\nPasado el mediodía resolví huir. Crucé por arriba\nde los jardines de fresias y junquillos tratando\nde no trozar ni uno de los ramos\namarillos, de los que vivíamos; por ocultas veredas;\ncreo que hice tres veces la misma senda,\nme perdía, y tuve miedo que, desde la\ncasa, estuviesen espiando mi inútil vuelo.\n\n¡Al fin toqué las puertas de los hornos!\nPasaban platos con todas las escenas del amor\nerótico. 'Invitan con la Carne', dijo una voz\nque me pareció de una vecina; miré y,\nsi era, estaba embozada. Y también servían niños\nno natos, cubiertos con azúcar. 'Son riquísimos'. El\ntam tam celebratorio apareció adentro de la tierra\ny en un perpetuo crescendo, anuló las conversaciones\ny llegó al colmo. La hija del diablo,\nde pie junto a la pared, el pelo\nigual que el sol, entreabrió el vestido, las\npiernas, las pezuñas. Su himen cayó roto (se\noyó un leve bramido) y corrió como una\nmargarita entre nosotros. Alguien gritó: -¿Y el novio?\n-Se va por aquí. Es chiquitito.\n\nCerré los ojos. Creo que cayó un aguacero.\nHuí arriba de los jardines, de los ramos\namarillos; entraba en cada cueva y salía aterrada.\nEntré en mi casa. Mamá estaba fija en\nel mismo lugar, haciendo el mismo encaje. Sin\nlevantar los ojos, comentó: -Pero, ¿qué haces? Andas\npor el jardín con estos aguaceros.",
-      "author": "Marosa di Giorgio"
+      "author": "Marosa di Giorgio",
+      "runs": [
+        {
+          "t": "La hija del diablo se casa.",
+          "u": true
+        },
+        {
+          "t": " No sabíamos\nsi ir o no ir. En casa resolvieron\nno ir. Ella paseaba con la trenza brillando\ncomo un vidrio al sol. Vestido celeste. "
+        },
+        {
+          "t": "Y\nlas pezuñas delicadísimas, cinceladas y de platino.",
+          "u": true
+        },
+        {
+          "t": " Con\nlos ojos un poco redondos, insondables, "
+        },
+        {
+          "t": "se paraba\nfrente a cada uno, como publicitando, invitando, o,\nconsciente e inconscientemente, amenazando",
+          "u": true
+        },
+        {
+          "t": ". La hija del diablo\nse casa. "
+        },
+        {
+          "t": "Cerraron las puertas de mi casa",
+          "u": true
+        },
+        {
+          "t": ".\nPasado el mediodía resolví huir. Crucé por arriba\nde los jardines de fresias y junquillos tratando\nde no trozar ni uno de los ramos\namarillos, de los que vivíamos; por ocultas veredas;\ncreo que hice tres veces la misma senda,\nme perdía, y tuve miedo que, desde la\ncasa, estuviesen espiando mi inútil vuelo.\n\n¡Al fin toqué las puertas de los hornos!\nPasaban platos con todas las escenas del amor\nerótico. "
+        },
+        {
+          "t": "'Invitan con la Carne', dijo una voz\nque me pareció de una vecina; miré y,\nsi era, estaba embozada.",
+          "u": true
+        },
+        {
+          "t": " Y también servían niños\nno natos, cubiertos con azúcar. 'Son riquísimos'. "
+        },
+        {
+          "t": "El\ntam tam celebratorio apareció adentro de la tierra\ny en un perpetuo crescendo, anuló las conversaciones\ny llegó al colmo.",
+          "u": true
+        },
+        {
+          "t": " La hija del diablo,\nde pie junto a la pared, el pelo\nigual que el sol, entreabrió el vestido, las\npiernas, las pezuñas. Su himen cayó roto (se\noyó un leve bramido) y corrió como una\nmargarita entre nosotros. Alguien gritó: -¿Y el novio?\n-Se va por aquí. Es chiquitito.\n\nCerré los ojos. Creo que cayó un aguacero.\nHuí arriba de los jardines, de los ramos\namarillos; entraba en cada cueva y salía aterrada.\nEntré en mi casa. Mamá estaba fija en\nel mismo lugar, haciendo el mismo encaje. Sin\nlevantar los ojos, comentó: -Pero, "
+        },
+        {
+          "t": "¿qué haces? Andas\npor el jardín con estos aguaceros.",
+          "u": true
+        }
+      ]
     },
     {
       "id": "MU3",
@@ -723,24 +768,42 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "Según Walter Benjamin, la cámara cinematográfica permite acceder a una\nforma especial del inconsciente. Lo llama ",
-          "b": false
+          "t": "Según Walter Benjamin, "
+        },
+        {
+          "t": "la cámara cinematográfica permite acceder a una\nforma especial del inconsciente",
+          "b": true
+        },
+        {
+          "t": ". Lo llama "
         },
         {
           "t": "«inconsciente óptico»",
           "b": true
         },
         {
-          "t": ". Los primeros\nplanos o la cámara lenta harían visibles los micromovimientos y las microacciones\nque escapan al ojo humano. Sacarían a la luz un espacio inconsciente: «Solo\naprendemos sobre el inconsciente óptico a través de ella [la cámara], como\naprendemos sobre el inconsciente instintivo a través del psicoanálisis».[11] Las\nideas de Benjamin sobre el inconsciente óptico pueden trasladarse al régimen de\nla información. ",
-          "b": false
+          "t": ". Los primeros\nplanos o la cámara lenta harían visibles los micromovimientos y las microacciones\nque escapan al ojo humano. Sacarían a la luz un espacio inconsciente: «Solo\naprendemos sobre el inconsciente óptico a través de ella [la cámara], como\naprendemos sobre el inconsciente instintivo a través del psicoanálisis».[11] Las\nideas de Benjamin sobre el inconsciente óptico pueden trasladarse al régimen de\nla información. "
         },
         {
           "t": "El big data y la inteligencia artificial son como una lupa digital",
           "b": true
         },
         {
-          "t": "\nque descubre el inconsciente oculto del agente tras el espacio consciente de la\nacción. Por analogía con el inconsciente óptico, podemos llamarlo inconsciente\ndigital. El big data y la inteligencia artificial ponen al régimen de la información\nen condiciones de influir en nuestro comportamiento por debajo del umbral de la\nconciencia. El régimen de la información se apodera de esas capas prerreflexivas,\ninstintivas y emotivas del comportamiento que van por delante de las acciones\nconscientes. Su psicopolítica basada en datos interviene en nuestro\ncomportamiento sin que seamos conscientes de ello.",
-          "b": false
+          "t": "\nque descubre el i"
+        },
+        {
+          "t": "nconsciente oculto del agente tras el espacio consciente de la\nacción.",
+          "b": true
+        },
+        {
+          "t": " Por analogía con el inconsciente óptico, podemos llamarlo inconsciente\ndigital. El big data y la inteligencia artificial ponen al régimen de la información\nen condiciones de "
+        },
+        {
+          "t": "influir en nuestro comportamiento por debajo del umbral de la\nconciencia",
+          "b": true
+        },
+        {
+          "t": ". El régimen de la información se apodera de esas capas prerreflexivas,\ninstintivas y emotivas del comportamiento que van por delante de las acciones\nconscientes. Su psicopolítica basada en datos interviene en nuestro\ncomportamiento sin que seamos conscientes de ello."
         }
       ]
     },
@@ -764,16 +827,35 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "El problema de las iglesias es exactamente el mismo: todos los participantes deben\npresenciar el sacrificio de la misa y servir de audiencia a la palabra del\nsacerdote. Actualmente, continúa Giulius, el problema fundamental\npara la arquitectura moderna es exactamente el inverso. Se trata de\nhacer que el mayor número de personas pueda ser ofrecido como\nespectáculo a un solo individuo encargado de vigilarlas.»\nAl escribir esto Giulius estaba pensando en el ",
-          "b": false
+          "t": "El problema de las iglesias es exactamente el mismo: todos los participantes deben\npresenciar el sacrificio de la misa y servir de audiencia a la palabra del\nsacerdote. Actualmente, continúa Giulius, el problema fundamental\npara la arquitectura moderna es exactamente el inverso. "
+        },
+        {
+          "t": "Se trata de\nhacer que el mayor número de personas pueda ser ofrecido como\nespectáculo a un solo individuo encargado de vigilarlas",
+          "b": true
+        },
+        {
+          "t": ".»\nAl escribir esto Giulius estaba pensando en el "
         },
         {
           "t": "Panóptico,",
           "b": true
         },
         {
-          "t": " de Bent\nham y, en términos generales, en la arquitectura de las prisiones, los\nhospitales, las escuelas, etc. Se refería al problema de cómo lograr no\nuna arquitectura del espectáculo como la griega, sino una arquitectura\nde la vigilancia, que haga posible que una única mirada pueda recorrer\nel mayor número de rostros, cuerpos, actitudes, la mayor cantidad\nposible de celdas. «Ahora bien, dice Giulius, el surgimiento de este\nproblema arquitectónico es un correlato de la desaparición de una\nsociedad que vivía en comunidad espiritual y religiosa y la aparición de\nuna sociedad estatal. El Estado se presenta como una cierta disposición\nespacial y social de los individuos, en la que todos están sometidos a\nuna única vigilancia.» Al concluir su explicación sobre estos dos tipos\nde arquitectura Giulius afirma que no se trata de un simple problema\narquitectónico sino que esta diferencia es fundamental en la historia\ndel espíritu humano.\nGiulius no fue el único que percibió en su tiempo este fenómeno\nde inversión del espectáculo en vigilancia o de nacimiento de una\nsociedad panóptica.",
-          "b": false
+          "t": " de Bent\nham y, en términos generales, en la arquitectura de las prisiones, los\nhospitales, las escuelas, etc. Se refería al "
+        },
+        {
+          "t": "problema de cómo lograr no\nuna arquitectura del espectáculo como la griega, sino una arquitectura\nde la vigilancia,",
+          "b": true
+        },
+        {
+          "t": " que haga posible que una única mirada pueda recorrer\nel mayor número de rostros, cuerpos, actitudes, la mayor cantidad\nposible de celdas. «Ahora bien, dice Giulius, el surgimiento de este\nproblema arquitectónico es un "
+        },
+        {
+          "t": "correlato de la desaparición de una\nsociedad que vivía en comunidad espiritual y religiosa y la aparición de\nuna sociedad estata",
+          "b": true
+        },
+        {
+          "t": "l. El Estado se presenta como una cierta disposición\nespacial y social de los individuos, en la que todos están sometidos a\nuna única vigilancia.» Al concluir su explicación sobre estos dos tipos\nde arquitectura Giulius afirma que no se trata de un simple problema\narquitectónico sino que esta diferencia es fundamental en la historia\ndel espíritu humano.\nGiulius no fue el único que percibió en su tiempo este fenómeno\nde inversión del espectáculo en vigilancia o de nacimiento de una\nsociedad panóptica."
         }
       ]
     },
@@ -816,8 +898,28 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "Freud’s description of the uncanny as eerie or frightening, the unhomely\nsensations arising from that which is unfamiliar and uncertain, particularly\nwhen they are once familiar feelings that have become secret or repressed,\nextended to the uncanny nature of silence and darkness. Inconclusively,\nat the end of his famous essay, he attributed this to infantile anxieties that\nnone of us fully overcome. Such fears may be childish, but they are rooted\nin very deep memories of unknown sounds and eerie silences overheard\nin the dark. Perhaps this returns us once again to the womb, fl oating in\ndarkness, eavesdropping on mysterious sounds from the unknown world\noutside. These anxieties are not easily overcome, so when a writer or\ndirector needs to evoke atmospheres, administer shocks or summon the\nuncanny, sound is powerful in its capacity to disturb, to unsettle and install\ndread.\nJust as a silent reader is implicitly a containment of sounds, so the letter\nitself, the silent speaker, can become a listener. ‘The door was shut; and to\nsuppose that wood, when it creaks, transmits anything save that rats are\nbusy and wood dry is childish’, wrote Virginia Woolf in Jacob’s Room. And\nyet, a letter, personifi ed as Jacob’s mother, sits waiting on the hall table,\n",
-          "b": false
+          "t": "Freud’s "
+        },
+        {
+          "t": "description of the uncanny as eerie or frightening, the unhomely\nsensations arising from that which is unfamiliar and uncertain,",
+          "b": true
+        },
+        {
+          "t": " particularly\nwhen they are once familiar feelings that have become secret or repressed,\nextended to the uncanny nature of silence and darkness. Inconclusively,\nat the end of his famous essay, he attributed this to infantile anxieties that\nnone of us fully overcome. Such fears may be childish, but they are rooted\nin "
+        },
+        {
+          "t": "very deep memories of unknown sounds and eerie silences overheard\nin the dark",
+          "b": true
+        },
+        {
+          "t": ". Perhaps this returns us once again to the womb, fl oating in\ndarkness, eavesdropping on mysterious sounds from the unknown world\noutside. These anxieties are not easily overcome, so when a writer or\ndirector needs to evoke atmospheres, administer shocks or summon the\nuncanny, "
+        },
+        {
+          "t": "sound is powerful in its capacity to disturb, to unsettle and install\ndread.",
+          "b": true
+        },
+        {
+          "t": "\nJust as a silent reader is implicitly a containment of sounds, so the letter\nitself, the silent speaker, can become a listener. ‘The door was shut; and to\nsuppose that wood, when it creaks, transmits anything save that rats are\nbusy and wood dry is childish’, wrote Virginia Woolf in Jacob’s Room. And\nyet, a letter, personifi ed as Jacob’s mother, sits waiting on the hall table,\n"
         },
         {
           "t": "eavesdropping on the faint sounds of her son (his unthinkable sexuality),",
@@ -845,16 +947,35 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "Sinister Resonance begins with the premise that sound is a haunting,\na ghost, a presence whose location in space is ambiguous and whose\nexistence in time is transitory. The intangibility of sound is uncanny — a\nphenomenal ",
-          "b": false
+          "t": "Sinister Resonance begins with the premise that "
+        },
+        {
+          "t": "sound is a haunting,\na ghost,",
+          "b": true
+        },
+        {
+          "t": " a presence whose location in space is ambiguous and whose\nexistence in time is transitory. The intangibility of sound is uncanny — a\nphenomenal "
         },
         {
           "t": "presence both in the head, at its point of source and all around",
           "b": true
         },
         {
-          "t": "\n— so never entirely distinct from auditory hallucinations. The close listener\nis like a medium who draws out substance from that which is not entirely\nthere. Listening, after all, is always a form of eavesdropping\nBecause sound vanishes into air and past time, the history of listening\nmust be constructed from the narratives of myth and fi ction, ‘silent’ arts\nsuch as painting, the resonance of architecture, auditory artefacts and\nnature. In such contexts, sound often functions as a metaphor for mysti\ncal revelation, instability, forbidden desires, disorder, formlessness, the\nsupernatural, for the breaking of social taboos, the unknown, unconscious\nand extra- human.",
-          "b": false
+          "t": "\n— so never entirely distinct from auditory hallucinations. The close l"
+        },
+        {
+          "t": "istener\nis like a medium who draws out substance from that which is not entirely\nthere",
+          "b": true
+        },
+        {
+          "t": ". Listening, after all, is always a form of eavesdropping\nBecause sound vanishes into air and past time, the history of listening\nmust be constructed from the narratives of myth and fi ction, ‘silent’ arts\nsuch as painting, the resonance of architecture, auditory artefacts and\nnature. In such contexts, "
+        },
+        {
+          "t": "sound often functions as a metaphor for mysti\ncal revelation, instability, forbidden desires, disorder, formlessness, the\nsupernatural,",
+          "b": true
+        },
+        {
+          "t": " for the breaking of social taboos, the unknown, unconscious\nand extra- human."
         }
       ]
     },
@@ -878,16 +999,25 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "Are the mind and its experiences only the brain? Is the mind limited to the\nbody? Mainstream neuroscience assumes the affirmative to both questions,\nbut the only evidence for that position is that changes in the brain can\naffect experience and behavior, and vice versa. To take such two-way inter\nactions as a brain monism depends on a scientific materialist metaphysics,\nnot on science itself. It also depends on the assumption that we now know\neverything basic that there is to know about matter and living bodies. And\nfinally it assumes that there is no faculty of knowing beyond the dualistic\nmind of samsara and phase 1 enaction.\nEvidence contrary to these assumptions has been slowly accumulating\nfor the past century. Best known by Westerners are the alternative physiolo\ngies offered by the yogic (and Asian medical) views of the body in which\n",
-          "b": false
+          "t": "Are the mind and its experiences only the brain? Is the mind limited to the\nbody?",
+          "b": true
+        },
+        {
+          "t": " Mainstream neuroscience assumes the affirmative to both questions,\nbut the only evidence for that position is that changes in the brain can\naffect experience and behavior, and vice versa. To take such two-way inter\nactions as a brain monism depends on a scientific materialist metaphysics,\nnot on science itself. It also "
+        },
+        {
+          "t": "depends on the assumption that we now know\neverything basic that there is to know about matter and living bodies",
+          "b": true
+        },
+        {
+          "t": ". And\nfinally it assumes that there is no faculty of knowing beyond the dualistic\nmind of samsara and phase 1 enaction.\nEvidence contrary to these assumptions has been slowly accumulating\nfor the past century. Best known by Westerners are the alternative physiolo\ngies offered by the yogic (and Asian medical) views of the body in which\n"
         },
         {
           "t": "the body is regarded as a pattern of energy",
           "b": true
         },
         {
-          "t": ". The energy channels described\nin these systems do not correspond to the nervous system of Western\nphysiology",
-          "b": false
+          "t": ". The energy channels described\nin these systems do not correspond to the nervous system of Western\nphysiology"
         }
       ]
     },
@@ -911,40 +1041,35 @@ window.TEXT_NETWORK = {
       "author": "",
       "runs": [
         {
-          "t": "\"Se llama mi Genius, porque mehaengendrado (Genius\nmeus nominatur, quia megenuit).\" Pero eso no basta. ",
-          "b": false
+          "t": "\"Se llama mi Genius, porque mehaengendrado (Genius\nmeus nominatur, quia megenuit).\" Pero eso no basta. "
         },
         {
           "t": "Genius\nno era solamente la personificación de la energía sexual. C",
           "b": true
         },
         {
-          "t": "ier\ntamente cada ser humano varón tenía su propio Genius y\ncada mujer tenía suJuno, ambosmanifestacionesdela fecun\ndidad que genera y perpetúa la vida. Pero, como es evidente\nen el término ingenium, que designa la suma de las cualidades\nfísicas y morales innatas en aquel que comienza a ser, Genius\nera de alguna manera l",
-          "b": false
+          "t": "ier\ntamente cada ser humano varón tenía su propio Genius y\ncada mujer tenía suJuno, ambosmanifestacionesdela fecun\ndidad que genera y perpetúa la vida. Pero, como es evidente\nen el término ingenium, que designa la suma de las cualidades\nfísicas y morales innatas en aquel que comienza a ser, Genius\nera de alguna manera l"
         },
         {
           "t": "a divinización de la persona, el princi\npio que rige y expresa toda su existencia.",
           "b": true
         },
         {
-          "t": " Por esto a Genius era\nconsagrada la frente, no el pubis; y el gesto de llevarnos la\nmano a la frente, que hacemos casi sin darnos cuenta en los\nmomentos de desconcierto, ",
-          "b": false
+          "t": " Por esto a Genius era\nconsagrada la frente, no el pubis; y el gesto de llevarnos la\nmano a la frente, que hacemos casi sin darnos cuenta en los\nmomentos de desconcierto, "
         },
         {
           "t": "cuando nos parece casi que nos\nhemos olvidado de nosotros mismos, recuerda el gesto ritual\ndel culto de Genius",
           "b": true
         },
         {
-          "t": " (unde venerantes deum tangimusfontem).\ny dado que ",
-          "b": false
+          "t": " (unde venerantes deum tangimusfontem).\ny dado que "
         },
         {
           "t": "este dios es, en cierto sentido, el más íntimo y\npropio",
           "b": true
         },
         {
-          "t": ", es necesario aplacarlo y mantenerlo propicio en todos\nlos aspectos y en todos los momentos de la vida.",
-          "b": false
+          "t": ", es necesario aplacarlo y mantenerlo propicio en todos\nlos aspectos y en todos los momentos de la vida."
         }
       ]
     },
@@ -965,7 +1090,16 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Yo,\nque todavía puedo hablar,\nle daría mi boca entera\na la única palabra\nqe no te nombre.\n\nEl silencio es\nlos que no están.\n\nLa soledad es\nel pan amargo\nque se sirve en mesas vacías.\n\nHoy\nla muerte\nse acordó\nde esta casa.",
-      "author": "Ioshua"
+      "author": "Ioshua",
+      "runs": [
+        {
+          "t": "Yo,\nque todavía puedo hablar,\nle daría mi boca entera\na la única palabra\nqe no te nombre.\n\nEl silencio es\nlos que no están.\n\nLa soledad es\nel pan amargo\nque se sirve en mesas vacías.\n\n"
+        },
+        {
+          "t": "Hoy\nla muerte\nse acordó\nde esta casa.",
+          "u": true
+        }
+      ]
     },
     {
       "id": "AU11",
@@ -1003,7 +1137,16 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Esta pregunta es muy útil. Al principio quizá\nno veas cuán útil es. Consideremos el día\ncomo un espejo de la noche. Ya hemos\nhablado de cómo lo que ves durante el\ndía aparece en los sueños. Y quien eres\ndurante el día, esa misma persona, tan parecida\na ti, es quien serás durante la noche.\nY bien, ¿qué eres? ¿Qué significa ser tú?\n¿Qué es este tú que aparece en tus\nsueños, este tú que despierta y anda por\nahí durante el día? Entre otras cosas, eres\nuna colección de hábitos y formas de ser.\nComo los sueños son una suerte de espejo\nde la vida diurna, si cambias tus hábitos\ny formas de ser durante el día, ¿qué\nocurrirá? De noche también cambiarán. Déjame hacerte una\npregunta: si empiezas a andar todo el día\npreguntándote ¿estoy soñando?, ¿estoy soñando?, ¿estoy soñando?», ¿qué\ncrees que ocurrirá?",
-      "author": "Jesse ball"
+      "author": "Jesse ball",
+      "runs": [
+        {
+          "t": "Esta pregunta es muy útil. Al principio quizá\nno veas cuán útil es. Consideremos el día\ncomo un espejo de la noche. Ya hemos\nhablado de cómo lo que ves durante el\ndía aparece en los sueños. Y quien eres\ndurante el día, esa misma persona, tan parecida\na ti, es quien serás durante la noche.\nY bien, ¿qué eres? ¿Qué significa ser tú?\n¿Qué es este tú que aparece en tus\nsueños, este tú que despierta y anda por\nahí durante el día? Entre otras cosas, eres\nuna colección de hábitos y formas de ser.\nComo los sueños son una suerte de espejo\nde la vida diurna, si cambias tus hábitos\ny formas de ser durante el día, ¿qué\nocurrirá? De noche también cambiarán. Déjame hacerte una\npregunta: "
+        },
+        {
+          "t": "si empiezas a andar todo el día\npreguntándote ¿estoy soñando?, ¿estoy soñando?, ¿estoy soñando?», ¿qué\ncrees que ocurrirá?",
+          "u": true
+        }
+      ]
     },
     {
       "id": "LA4",
@@ -1022,7 +1165,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Es el chico que vi a la noche\nhace semanas, al pie de la cama, pensó.\nEs el mismo. Qué estaba haciendo, lo dejan\nsuelto a veces, qué hago. Lo primero que\nhizo fue limpiar el vómito, vaciar la caja\nde libros y tirar el cartón apestoso a\nla basura. Después volvió a la terraza para\nasomarse. La cadena seguía en el mismo lugar,\npero el chico se había movido un poco\nporque se veía su pie. No había duda\nalguna de que era un pie humano, el\npie de un niño. Podía llamar a la\nSecretaría del Menor, a la policía; tenía muchas\nopciones, pero primero quería que Miguel lo viera.\nQuería que supiera, que la ayudara: si Miguel\ncompartía la respon-sabilidad con ella y lograban hacer\nalgo por el chico, sentía que a lo\nmejor podían recuperar una parte de lo que\nhabían tenido, esos años de irse los fines\nde semana con el auto a cualquier parte,\na pueblos perdidos de la provincia, para comerse\nun buen asado y sacar fotos de las\ncasas antiguas, o los domingos de sexo con\nun colchón en el piso y la marihuana\ncurada con miel que cultivaba el hermano de\nsu marido.",
-      "author": "Mariana Enriquez"
+      "author": "Mariana Enriquez",
+      "runs": [
+        {
+          "t": "Es el chico que vi a la noche\nhace semanas, al pie de la cama, pensó.\nEs el mismo. Qué estaba haciendo, lo dejan\nsuelto a veces, qué hago. Lo primero que\nhizo fue limpiar el vómito, vaciar la caja\nde libros y tirar el cartón apestoso a\nla basura. Después volvió a la terraza para\nasomarse. La cadena seguía en el mismo lugar,\npero el chico se había movido un poco\nporque se veía su pie. "
+        },
+        {
+          "t": "No había duda\nalguna de que era un pie humano, el\npie de un niño.",
+          "u": true
+        },
+        {
+          "t": " Podía llamar a la\nSecretaría del Menor, a la policía; tenía muchas\nopciones, pero primero quería que Miguel lo viera.\nQuería que supiera, que la ayudara: si Miguel\ncompartía la respon-sabilidad con ella y lograban hacer\nalgo por el chico, sentía que a lo\nmejor podían recuperar una parte de lo que\nhabían tenido, esos años de irse los fines\nde semana con el auto a cualquier parte,\na pueblos perdidos de la provincia, para comerse\nun buen asado y sacar fotos de las\ncasas antiguas, o los domingos de sexo con\nun colchón en el piso y la marihuana\ncurada con miel que cultivaba el hermano de\nsu marido."
+        }
+      ]
     },
     {
       "id": "LA1",
@@ -1041,7 +1196,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "No entremos. Por favor-dijo Vicky,\nNo vengas si no querés-se enojó Adela, y\nse acercó a la puerta con la llave\ndel candado en la mano. Gaspar dejó que\nintentara abrirlo, la dejó manosear el candado y\nusar la llave durante un rato, aunque sabía\nque, incluso si fuese posible abrirla, ella no\niba a ser capaz con una sola mano.\nLa dejó hasta que le dio demasiada pena.\nPensó en su padre, en cómo se moría\nsolo en una cama de hospital, respirando de\na ratos y se dijo vamos, entremos en\nesta casa, qué nos puede pasar, si Adela\ncree que acá adentro hay alguna pista, veamos\nsi tiene razón; sepamos qué es ese zumbido,\npor qué la gente le tiene miedo a\nesta casita de mierda, qué se esconde acá,\nyo puedo abrirla, yo puedo entrar en lo\nescondido, pensó, y se lo repitió, yo puedo\nentrar en lo escondido, siempre pude, pero no\nsé si quiero vivir así, ¿mi papá vivió\nasí?",
-      "author": "Mariana Enriquez"
+      "author": "Mariana Enriquez",
+      "runs": [
+        {
+          "t": "No entremos. Por favor-dijo Vicky,\nNo vengas si no querés-se enojó Adela, y\nse acercó a la puerta con la llave\ndel candado en la mano. Gaspar dejó que\nintentara abrirlo, la dejó manosear el candado y\nusar la llave durante un rato, aunque sabía\nque, incluso si fuese posible abrirla, ella no\niba a ser capaz con una sola mano.\nLa dejó hasta que le dio demasiada pena.\nPensó en su padre, en cómo se moría\nsolo en una cama de hospital, respirando de\na ratos y se dijo vamos, entremos en\nesta casa, qué nos puede pasar, si Adela\ncree que acá adentro hay alguna pista, veamos\nsi tiene razón; sepamos qué es ese zumbido,\npor qué la gente le tiene miedo a\nesta casita de mierda, qué se esconde acá,\n"
+        },
+        {
+          "t": "yo puedo abrirla, yo puedo entrar en lo\nescondido",
+          "u": true
+        },
+        {
+          "t": ", pensó, y se lo repitió, yo puedo\nentrar en lo escondido, siempre pude, pero no\nsé si quiero vivir así, ¿mi papá vivió\nasí?"
+        }
+      ]
     },
     {
       "id": "LU3",
@@ -1060,7 +1227,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "VIDEOMANCIA:\nPROFECÍA A TRAVÉS DE UN MEDIO VISUAL ELECTRÓNICO\nEs posible pensar dos cosas distintas a la\nvez. Creer en los videntes, por ejemplo, y\nal mismo tiempo ser profundamente cínica sobre los\npoderes psíquicos. Quiero decir: estoy segura de que\nsi un colega me preguntara por mi investigación\nme burlaría de la idea de que yo\ncreo en todo ese sinsentido. Sé cómo funciona\nel lenguaje; cómo engaña y manipula. Sé lo\nque es la lectura en frío. Una de\nlas técnicas es el \"bombardeo\", en la cual\nel psíquico ofrece una cantidad enorme de información\ngeneral, observa las reacciones del sujeto y luego\nestrecha el alcance de su discurso, refinando sus\nafirmaciones originales de acuerdo con esas reacciones.",
-      "author": "Clare Pollard"
+      "author": "Clare Pollard",
+      "runs": [
+        {
+          "t": "VIDEOMANCIA:\n"
+        },
+        {
+          "t": "PROFECÍA A TRAVÉS DE UN MEDIO VISUAL ELECTRÓNICO",
+          "u": true
+        },
+        {
+          "t": "\nEs posible pensar dos cosas distintas a la\nvez. Creer en los videntes, por ejemplo, y\nal mismo tiempo ser profundamente cínica sobre los\npoderes psíquicos. Quiero decir: estoy segura de que\nsi un colega me preguntara por mi investigación\nme burlaría de la idea de que yo\ncreo en todo ese sinsentido. Sé cómo funciona\nel lenguaje; cómo engaña y manipula. Sé lo\nque es la lectura en frío. Una de\nlas técnicas es el \"bombardeo\", en la cual\nel psíquico ofrece una cantidad enorme de información\ngeneral, observa las reacciones del sujeto y luego\nestrecha el alcance de su discurso, refinando sus\nafirmaciones originales de acuerdo con esas reacciones."
+        }
+      ]
     },
     {
       "id": "LA7",
@@ -1079,7 +1258,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Camino hacia la casa, casi corro, y Carla\ndetrás de mí.-Tenemos que entrar rápido dice Carla.\nPero no, esto es una locura, pienso, David\nes solo un puedo dejar de correr. Busco\nlas en los bolsillos y estoy tan nerviosa\nque, aunque tengo ya entre mis dedos, no\npuedo terminar y sacarlas. -Rápido, rápido -dice Carla.\nTengo que alejarme de esta mujer, me dice\nmientras logro sacar las llaves. Abro la puerta\ny dejo entrar detrás de mí, siguiéndome muy\nde cerca. Esto es el mismísimo terror, entrar\na una casa que apenas conozco buscando a\nmi hija con tanto miedo que no puedo\nsiquiera pronunciar su nombre. Subo las escaleras y\nCarla sube detrás. Qué tan terrible será lo\nque sea que esté pasando como para que\ntu madre se anime al fin a entrar\na la casa.",
-      "author": "Samanta schweblin"
+      "author": "Samanta schweblin",
+      "runs": [
+        {
+          "t": "Camino hacia la casa, casi corro, y Carla\ndetrás de mí.-Tenemos que entrar rápido dice Carla.\nPero no, esto es una locura, pienso, David\nes solo un puedo dejar de correr. Busco\nlas en los bolsillos y estoy tan nerviosa\nque, aunque tengo ya entre mis dedos, no\npuedo terminar y sacarlas. -Rápido, rápido -dice Carla.\nTengo que alejarme de esta mujer, me dice\nmientras logro sacar las llaves. Abro la puerta\ny dejo entrar detrás de mí, siguiéndome muy\nde cerca. "
+        },
+        {
+          "t": "Esto es el mismísimo terror, entrar\na una casa que apenas conozco buscando a\nmi hija con tanto miedo que no puedo\nsiquiera pronunciar su nombre.",
+          "u": true
+        },
+        {
+          "t": " Subo las escaleras y\nCarla sube detrás. Qué tan terrible será lo\nque sea que esté pasando como para que\ntu madre se anime al fin a entrar\na la casa."
+        }
+      ]
     },
     {
       "id": "AU12",
@@ -1105,24 +1296,21 @@ window.TEXT_NETWORK = {
           "b": true
         },
         {
-          "t": ", pero, en lugar de aquello que resplandece superficialmente, ",
-          "b": false
+          "t": ", pero, en lugar de aquello que resplandece superficialmente, "
         },
         {
           "t": "nos agradan más los objetos que poseen una profunda sombra",
           "b": true
         },
         {
-          "t": ". Me refiero a los objetos, ya sean piedras naturales o utensilios creados por las manos humanas, que adquieren ",
-          "b": false
+          "t": ". Me refiero a los objetos, ya sean piedras naturales o utensilios creados por las manos humanas, que adquieren "
         },
         {
           "t": "un brillo cubierto de turbiedad que nos recuerda al lustre del tiempo",
           "b": true
         },
         {
-          "t": ". Aunque pueda sonar bien hablar del  «lustre del tiempo», la verdad es que no se trata más que del brillo que dejan las marcas de los dedos",
-          "b": false
+          "t": ". Aunque pueda sonar bien hablar del  «lustre del tiempo», la verdad es que no se trata más que del brillo que dejan las marcas de los dedos"
         }
       ]
     },
@@ -1143,7 +1331,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Agnes se acordaba de todo. Menos de una\ncosa: adónde se había ido la otra madre,\npor qué se había marchado. Por la noche\nle contaba a Bartholomew en voz baja cosas\nde la mujer que los llevaba al bosque,\nque colgaba una piedra con un agujero y\nla llenaba de hierbas, que les hacía muñecos\nde junco, que cultivaba plantas en el huerto\nde atrás. Se acordaba de todo. De casi\ntodo. Un día encontró a su padre detrás\nde la pocilga con una rodilla en el\npescuezo de un cordero, clavándole un cuchillo. El\nolor, la visión, el color le trajeron el\nrecuerdo de una cama empapada de rojo, de\nuna violenta carnicería de atroz carmesí.",
-      "author": "Maggie O’Farrel"
+      "author": "Maggie O’Farrel",
+      "runs": [
+        {
+          "t": "Agnes se acordaba de todo. Menos de una\ncosa: adónde se había ido la otra madre,\npor qué se había marchado. Por la noche\nle contaba a Bartholomew en voz baja cosas\nde la mujer que los llevaba al bosque,\nque colgaba una piedra con un agujero y\nla llenaba de hierbas, que les hacía muñecos\nde junco, que cultivaba plantas en el huerto\nde atrás. Se acordaba de todo. De casi\ntodo. Un día encontró a su padre detrás\nde la pocilga con una rodilla en el\npescuezo de un cordero, clavándole un cuchillo. El\nolor, la visión, "
+        },
+        {
+          "t": "el color le trajeron el\nrecuerdo de una cama empapada de rojo,",
+          "u": true
+        },
+        {
+          "t": " de\nuna violenta carnicería de atroz carmesí."
+        }
+      ]
     },
     {
       "id": "LA15",
@@ -1162,7 +1362,16 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Ana, Ana, la llamaban y acudía corriendo como\nsi la persiguieran. Los ojos de lebrel, la\nboca de anfibio, las manos de araña, el\npelo de caballo, hacían de ella un animal\nmás que una mujer. La conocí por casualidad\nen el policlínico cuando acompañé a una de\nmis amigas a visitar a un niño que\nestaba internado allí. Por su cuenta, Ana Valerga\nhabía instalado en el edificio, en un rincón\ndel garaje en desuso, una clase para niños\natrasados, que le valió cierta fama en el\nbarrio. Los niños eran difíciles de educar, algunos\nrebeldes y tercos, pero Ana Valerga tenía un\nsistema para domarlos: los amenazaba con un vigilante\nque los llevaría presos.",
-      "author": "Silvina Ocampo"
+      "author": "Silvina Ocampo",
+      "runs": [
+        {
+          "t": "Ana, Ana, la llamaban y acudía corriendo como\nsi la persiguieran. Los ojos de lebrel, la\nboca de anfibio, las manos de araña, el\npelo de caballo, hacían de ella un animal\nmás que una mujer. La conocí por casualidad\nen el policlínico cuando acompañé a una de\nmis amigas a visitar a un niño que\nestaba internado allí. Por su cuenta, Ana Valerga\nhabía instalado en el edificio, en un rincón\ndel garaje en desuso, una clase para niños\natrasados, que le valió cierta fama en el\nbarrio. Los niños eran difíciles de educar, algunos\nrebeldes y tercos, pero Ana Valerga "
+        },
+        {
+          "t": "tenía un\nsistema para domarlos: los amenazaba con un vigilante\nque los llevaría presos.",
+          "u": true
+        }
+      ]
     },
     {
       "id": "LU9",
@@ -1181,7 +1390,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "HERODÍAS:\n\n-¡Hija mía, no bailes!\n\nSALOMÉ:\n\n-¿Por qué me lo juras, tetrarca?\n\nHERODES:\n\n-Por mi vida, por mi corona, por mis\ndioses.\n\nPide cuanto se te antoje y lo tendrás,\naunque sea la mitad de mi reino, si\nme das ese gusto.\n\n¡Oh, Salomé, Salomé, danza por piedad!\n\nSALOMÉ:\n\n-¿Lo juras, tetrarca?\n\nHERODES:\n\n-Lo juro.\n\nSALOMÉ:\n\n-¿Todo cuanto yo pida, aunque sea la mitad\nde tu reino?\n\nHERODÍAS:\n\n-Hija mía, no bailes.\n\nHERODES:\n\n-Y hasta la mitad de mi reino. ¡Ah!\n¡Si se te antojase pedírmela! Estarías hermosísima de\nreina, extraordinariamente hermosa, Salomé. (A los demás) ¿Verdad\nque parecería muy bien en el solio? (Estremeciéndose)\n¡Ah!... Hace frío aquí. Sopla un viento helado\ny oigo... ¿Por qué oiré en el aire\nese aleteo? ¡Ah!, ¿por qué me persigue sin\ncesar?",
-      "author": "Oscar Wilde"
+      "author": "Oscar Wilde",
+      "runs": [
+        {
+          "t": "HERODÍAS:\n\n-¡Hija mía, no bailes!\n\nSALOMÉ:\n\n-¿Por qué me lo juras, tetrarca?\n\nHERODES:\n\n-Por mi vida, por mi corona, por mis\ndioses.\n\n"
+        },
+        {
+          "t": "Pide cuanto se te antoje y lo tendrás,\naunque sea la mitad de mi reino, si\nme das ese gusto.",
+          "u": true
+        },
+        {
+          "t": "\n\n¡Oh, Salomé, Salomé, danza por piedad!\n\nSALOMÉ:\n\n-¿Lo juras, tetrarca?\n\nHERODES:\n\n-Lo juro.\n\nSALOMÉ:\n\n-¿Todo cuanto yo pida, aunque sea la mitad\nde tu reino?\n\nHERODÍAS:\n\n-Hija mía, no bailes.\n\nHERODES:\n\n-Y hasta la mitad de mi reino. ¡Ah!\n¡Si se te antojase pedírmela! Estarías hermosísima de\nreina, extraordinariamente hermosa, Salomé. (A los demás) ¿Verdad\nque parecería muy bien en el solio? (Estremeciéndose)\n¡Ah!... Hace frío aquí. Sopla un viento helado\ny oigo... ¿Por qué oiré en el aire\nese aleteo? ¡Ah!, ¿por qué me persigue sin\ncesar?"
+        }
+      ]
     },
     {
       "id": "LU16",
@@ -1200,7 +1421,16 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Si los marcianos no se hubieran propuesto más\nque destruir, habrían podido el lunes exterminar toda\nla población de Londres cuando esta se desparramaba\npor los condados de los alrededores. Las turbas,\nfrenéticas, se desbordaba ya no solo en la\ncarretera de Barnet, sino también en las de\nEdgware y Waltham Abbey, y en las del\neste que van a Southend y a Shoeburyness,\ny en las del sur del Támesis que\nconducen a Deal y a Broadstairs. Si en\naquella mañana de junio alguien hubiera ascendido en\nun globo por encima de Londres, bajo el\ncielo resplan-deciente, las carreteras que van al este\ny al norte surgiendo de entre la infinita\nconfusión de las calles, le hubiesen parecido líneas\nblancas punteadas de negro por los innumerables fugitivos.",
-      "author": "H.G. Wells"
+      "author": "H.G. Wells",
+      "runs": [
+        {
+          "t": "Si los marcianos no se hubieran propuesto más\nque destruir, habrían podido el lunes exterminar toda\nla población de Londres",
+          "u": true
+        },
+        {
+          "t": " cuando esta se desparramaba\npor los condados de los alrededores. Las turbas,\nfrenéticas, se desbordaba ya no solo en la\ncarretera de Barnet, sino también en las de\nEdgware y Waltham Abbey, y en las del\neste que van a Southend y a Shoeburyness,\ny en las del sur del Támesis que\nconducen a Deal y a Broadstairs. Si en\naquella mañana de junio alguien hubiera ascendido en\nun globo por encima de Londres, bajo el\ncielo resplan-deciente, las carreteras que van al este\ny al norte surgiendo de entre la infinita\nconfusión de las calles, le hubiesen parecido líneas\nblancas punteadas de negro por los innumerables fugitivos."
+        }
+      ]
     },
     {
       "id": "LU17",
@@ -1219,7 +1449,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Hervé Joncour volvió a ver a Hara Kei\nsolo la mañana del tercer día. Se dio\ncuenta de que sus cinco sirvientes habían desaparecido\nde repente, como por arte de magia, y\ndespués de algunos instantes lo vio llegar. Aquel\nhombre para el que todos en aquel pueblo\nvivían, se movía siempre en una burbuja de\nvacío. Como si un precepto tácito ordenara al\nmundo que lo dejaran vivir solo.\nSubieron juntos la falda de la colina, hasta\nllegar a un claro donde el cielo era\nsurcado por el vuelo de decenas de pájaros\ncon grandes alas azules.\n-La gente de aquí mira cómo vuelan y\nen su vuelo lee el futuro. Dijo Hara\nKei.\n-Cuando era niño, mi padre me llevó a\nun lugar como este, me puso en la\nmano su arco y me ordenó tirarle a\nuno. Lo hice y un gran pájaro de\nalas azules se precipitó al suelo, como una\npiedra muerta. Lee el vuelo de tu flecha\nsi quieres saber tu futuro, me dijo mi\npadre.\nVolaban lentamente, subiendo y bajando en el cielo,\ncomo si quisieran borrarlo, meticulosamente, con sus alas.",
-      "author": "Alessandro Baricco"
+      "author": "Alessandro Baricco",
+      "runs": [
+        {
+          "t": "Hervé Joncour volvió a ver a Hara Kei\nsolo la mañana del tercer día. Se dio\ncuenta de que sus cinco sirvientes habían desaparecido\nde repente, como por arte de magia, y\ndespués de algunos instantes lo vio llegar. Aquel\nhombre para el que todos "
+        },
+        {
+          "t": "en aquel pueblo\nvivían, se movía siempre en una burbuja de\nvacío.",
+          "u": true
+        },
+        {
+          "t": " Como si un precepto tácito ordenara al\nmundo que lo dejaran vivir solo.\nSubieron juntos la falda de la colina, hasta\nllegar a un claro donde el cielo era\nsurcado por el vuelo de decenas de pájaros\ncon grandes alas azules.\n-La gente de aquí mira cómo vuelan y\nen su vuelo lee el futuro. Dijo Hara\nKei.\n-Cuando era niño, mi padre me llevó a\nun lugar como este, me puso en la\nmano su arco y me ordenó tirarle a\nuno. Lo hice y un gran pájaro de\nalas azules se precipitó al suelo, como una\npiedra muerta. Lee el vuelo de tu flecha\nsi quieres saber tu futuro, me dijo mi\npadre.\nVolaban lentamente, subiendo y bajando en el cielo,\ncomo si quisieran borrarlo, meticulosamente, con sus alas."
+        }
+      ]
     },
     {
       "id": "LU10",
@@ -1238,7 +1480,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Era una reunión de lo más aristocrática. Yo\nme sentía el único \"don nadie\" presente. Mi\nquerida niña estaba preciosa. No llevaba máscara. Su\nexcitación y su deleite añadían un inexplicable encanto\na sus rasgos, siempre adorables. Reparé en una\njoven dama, vestida con magnificencia pero con máscara,\nque parecía estar observando a mi pupila con\nextraordinario interés. La había visto al comienzo de\nla velada, en el gran salón, y otra\nvez, durante unos minutos, paseando cerca de nosotros\nen la terraza, bajo los ventanales del castillo,\nigualmente atenta. Otra dama también enmascarada, vestida con\nexquisita gravedad y con aire majestuoso, como una\npersona de rango, la acompañaba en todo momento.\nDe no haber llevado máscara la joven, habría\npodido, por supuesto, estar más seguro acerca de\nsi realmente estaba observando a mi pobre niña.",
-      "author": "Sheridan Le Fanu"
+      "author": "Sheridan Le Fanu",
+      "runs": [
+        {
+          "t": "Era una reunión de lo más aristocrática. Yo\nme sentía el único \"don nadie\" presente. "
+        },
+        {
+          "t": "Mi\nquerida niña estaba preciosa. No llevaba máscara. Su\nexcitación y su deleite añadían un inexplicable encanto\na sus rasgos,",
+          "u": true
+        },
+        {
+          "t": " siempre adorables. Reparé en una\njoven dama, vestida con magnificencia pero con máscara,\nque parecía estar observando a mi pupila con\nextraordinario interés. La había visto al comienzo de\nla velada, en el gran salón, y otra\nvez, durante unos minutos, paseando cerca de nosotros\nen la terraza, bajo los ventanales del castillo,\nigualmente atenta. Otra dama también enmascarada, vestida con\nexquisita gravedad y con aire majestuoso, como una\npersona de rango, la acompañaba en todo momento.\nDe no haber llevado máscara la joven, habría\npodido, por supuesto, estar más seguro acerca de\nsi realmente estaba observando a mi pobre niña."
+        }
+      ]
     },
     {
       "id": "LU11",
@@ -1257,7 +1511,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "¡No quiero oír, sentir es lo que quiero!\nSentir y disfrutar -gritaba Saint-Val des Combes (que\nera el verdadero nombre de Fredegunde).\nEn menos que canta un gallo ya había\ndesnudado toda la parte inferior de mi cuerpo\nhasta el ombligo, me había atado, medio desmayada,\na un abedul con mis propias jarreteras y\nfaltó poco para que también esta vez venciera\nla ley del más fuerte sobre el derecho\ndel más débil, como siempre, si la excitación\nde Saint-Val, aumentada al máximo por la visión\nde mi sexo y por la fuerza que\nhizo al intentar separar mis muslos apretados, no\nse hubiera convertido de repente y por suerte\nen un profundo desmayo. Con un espasmo cayó\nal suelo y sus excesivas fuerzas juveniles, todavía\nno experimentadas,",
-      "author": "E.T.A Hoffman"
+      "author": "E.T.A Hoffman",
+      "runs": [
+        {
+          "t": "¡No quiero oír, sentir es lo que quiero!\nSentir y disfrutar -gritaba Saint-Val des Combes (que\nera el verdadero nombre de Fredegunde).\nEn menos que canta un gallo ya "
+        },
+        {
+          "t": "había\ndesnudado toda la parte inferior de mi cuerpo\nhasta el ombligo, me había atado, medio desmayada,\na un abedul",
+          "u": true
+        },
+        {
+          "t": " con mis propias jarreteras y\nfaltó poco para que también esta vez venciera\nla ley del más fuerte sobre el derecho\ndel más débil, como siempre, si la excitación\nde Saint-Val, aumentada al máximo por la visión\nde mi sexo y por la fuerza que\nhizo al intentar separar mis muslos apretados, no\nse hubiera convertido de repente y por suerte\nen un profundo desmayo. Con un espasmo cayó\nal suelo y sus excesivas fuerzas juveniles, todavía\nno experimentadas,"
+        }
+      ]
     },
     {
       "id": "LU12",
@@ -1276,7 +1542,16 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Me consumisteis con vuestras asiduidades, me enardecisteis con\nvuestros arrebatos, me encantasteis con vuestras complacencias, me\nconvencisteis con vuestros juramentos, mi inclinación apasionada me\nsedujo y el resultado de estos comienzos tan\nagradables y tan felices son lágrimas, suspiros y\nuna muerte funesta, sin que yo pueda hacer\nnada para remediarlo. Es verdad que al amaros\nhe gozado de placeres muy sorprendentes, pero me\ncuestan extraños dolores y son extremos todos los\nsentimientos que suscitáis en mí. Si yo me\nhubiera resistido con obstinación a vuestro amor, si\nos hubiera dado algún motivo de pesar y\nde celos para inflamaros más, si vos hubierais\nnotado alguna actitud artificiosa en mi conducta, si\nen fin yo hubiera querido oponer mi razón\n(aunque mis esfuerzos habrían sido inútiles) a la\ninclinación natural que tengo hacia vos y de\nla cual vos me hicisteis percatar enseguida, podríais\ncastigarme severamente y serviros de vuestro poder",
-      "author": "Mariana Alcoforado"
+      "author": "Mariana Alcoforado",
+      "runs": [
+        {
+          "t": "Me consumisteis con vuestras asiduidades, me enardecisteis con\nvuestros arrebatos, me encantasteis con vuestras complacencias,",
+          "u": true
+        },
+        {
+          "t": " me\nconvencisteis con vuestros juramentos, mi inclinación apasionada me\nsedujo y el resultado de estos comienzos tan\nagradables y tan felices son lágrimas, suspiros y\nuna muerte funesta, sin que yo pueda hacer\nnada para remediarlo. Es verdad que al amaros\nhe gozado de placeres muy sorprendentes, pero me\ncuestan extraños dolores y son extremos todos los\nsentimientos que suscitáis en mí. Si yo me\nhubiera resistido con obstinación a vuestro amor, si\nos hubiera dado algún motivo de pesar y\nde celos para inflamaros más, si vos hubierais\nnotado alguna actitud artificiosa en mi conducta, si\nen fin yo hubiera querido oponer mi razón\n(aunque mis esfuerzos habrían sido inútiles) a la\ninclinación natural que tengo hacia vos y de\nla cual vos me hicisteis percatar enseguida, podríais\ncastigarme severamente y serviros de vuestro poder"
+        }
+      ]
     },
     {
       "id": "LU13",
@@ -1295,7 +1570,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Durante sus crisis eróticas, escapaban de sus labios\npalabras procaces destinadas a las supliciadas. Imprecaciones soeces\ny gritos de loba eran sus formas expresivas\nmientras recorría, enardecida, el tenebroso recinto. Pero nada\nera más espantoso que su risa. (Resumo: el\ncastillo medieval; la sala de torturas; las tiernas\nmuchachas; las viejas y horrendas sirvientas; la hermosa\nalucinada riendo desde su maldito éxtasis provocado por\nel sufrimiento ajeno.)",
-      "author": "Alejandra Pizarnik"
+      "author": "Alejandra Pizarnik",
+      "runs": [
+        {
+          "t": "Durante sus crisis eróticas, escapaban de sus labios\npalabras procaces destinadas a las supliciadas. "
+        },
+        {
+          "t": "Imprecaciones soeces\ny gritos de loba eran sus formas expresivas\nmientras recorría, enardecida, el tenebroso recinto",
+          "u": true
+        },
+        {
+          "t": ". Pero nada\nera más espantoso que su risa. (Resumo: el\ncastillo medieval; la sala de torturas; las tiernas\nmuchachas; las viejas y horrendas sirvientas; la hermosa\nalucinada riendo desde su maldito éxtasis provocado por\nel sufrimiento ajeno.)"
+        }
+      ]
     },
     {
       "id": "LL14",
@@ -1314,7 +1601,19 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Nos reunimos los fines de semana, antes del\ndomingo, estúpido domingo, el día más triste y\npesaroso. El domingo es un día clausurado: la\nrealidad está ahí, sin esperanza, sin adornos, es\ndecir, sin arte. A lo sumo, se puede\ndormir un rato más, entre el ruido de\nla ducha del vecino, del ascensor cargado de\nniños (los niños están sueltos los domingos, y\nnadie sabe qué puede ocurrir con tanta explosión\nde hormonas) o del teléfono, que siempre suena\npara anunciar la visita ritual de los suegros,\nun aniversario olvidado o la enfermedad de la\ntía abuela que, entre otras cosas, ya tiene\nochenta años. El peso de la realidad, eso\nes el domingo: cuando uno tiene la irremediable\ncomprobación de que el apartamento es pequeño para\ncuatro personas, de que la falta de espacio\ncrea hostilidad (o la manifiesta), de que se\npuede comer paella o cordero al horno, de\nque si se va al cine con el\nmarido una se siente sola, pero si se\nva al cine sola, se siente sola",
-      "author": "Cristina Peri Rossi"
+      "author": "Cristina Peri Rossi",
+      "runs": [
+        {
+          "t": "Nos reunimos los fines de semana, antes del\ndomingo, estúpido domingo, el día más triste y\npesaroso. "
+        },
+        {
+          "t": "El domingo es un día clausurado: la\nrealidad está ahí, sin esperanza, sin adornos, es\ndecir, sin arte.",
+          "u": true
+        },
+        {
+          "t": " A lo sumo, se puede\ndormir un rato más, entre el ruido de\nla ducha del vecino, del ascensor cargado de\nniños (los niños están sueltos los domingos, y\nnadie sabe qué puede ocurrir con tanta explosión\nde hormonas) o del teléfono, que siempre suena\npara anunciar la visita ritual de los suegros,\nun aniversario olvidado o la enfermedad de la\ntía abuela que, entre otras cosas, ya tiene\nochenta años. El peso de la realidad, eso\nes el domingo: cuando uno tiene la irremediable\ncomprobación de que el apartamento es pequeño para\ncuatro personas, de que la falta de espacio\ncrea hostilidad (o la manifiesta), de que se\npuede comer paella o cordero al horno, de\nque si se va al cine con el\nmarido una se siente sola, pero si se\nva al cine sola, se siente sola"
+        }
+      ]
     }
   ],
   "zoneFonts": {
