@@ -43,11 +43,13 @@
 
   function buildItem(entry) {
     const category = data.categories[entry.category];
+    const zone = (entry.theme || "").split("-")[0];
+    const zoneFont = data.zoneFonts && data.zoneFonts[zone];
     const el = document.createElement("div");
     el.className = "text";
     el.dataset.id = entry.id;
     el.style.width = entry.width + "px";
-    el.style.fontFamily = category.fontFamily;
+    el.style.fontFamily = zoneFont || category.fontFamily;
     el.style.fontSize = category.fontSize + "px";
     el.style.fontWeight = String(category.fontWeight);
     el.style.lineHeight = category.lineHeight + "px";
@@ -56,6 +58,7 @@
     el.style.textTransform = category.textTransform;
     el.style.zIndex = String(entry.z || 1);
     el.style.setProperty("--rot", (entry.rotation || 0) + "deg");
+    el.style.setProperty("--fg", category.color);
 
     const item = {
       data: entry,
@@ -64,6 +67,9 @@
       height: 0,
       x: entry.overlap.x,
       y: entry.overlap.y,
+      rgb: hexToRgb(category.color),
+      alpha: 1,
+      paintedAlpha: 1,
       lyrics: null,
       lyricIndex: 0
     };
@@ -71,6 +77,22 @@
     if (entry.lyrics) {
       el.classList.add("has-lyrics");
       buildLyrics(item, entry.lines || entry.content.split("\n"));
+    } else if (entry.runs && entry.runs.length) {
+      // Textos con negritas: cada tramo va en su propio nodo. En la vista
+      // general se ven igual que el resto; al hacer zoom el tramo en negrita
+      // recupera peso y opacidad plena.
+      const fragment = document.createDocumentFragment();
+      entry.runs.forEach(function (run) {
+        if (run.b) {
+          const span = document.createElement("span");
+          span.className = "text__bold";
+          span.textContent = run.t;
+          fragment.appendChild(span);
+        } else {
+          fragment.appendChild(document.createTextNode(run.t));
+        }
+      });
+      el.appendChild(fragment);
     } else {
       el.textContent = entry.content;
     }
@@ -356,6 +378,78 @@
     return t * t * (3 - 2 * t);
   }
 
+  function hexToRgb(hex) {
+    const value = String(hex).replace("#", "");
+    const full =
+      value.length === 3
+        ? value
+            .split("")
+            .map(function (c) {
+              return c + c;
+            })
+            .join("")
+        : value;
+    const number = parseInt(full, 16);
+    return [(number >> 16) & 255, (number >> 8) & 255, number & 255];
+  }
+
+  let zoomedClass = false;
+
+  function zoomProgress() {
+    const home = camera.homeZoom || camera.fitZoom;
+    const span = Math.log(camera.maxZoom / home);
+    return span > 0 ? clamp(Math.log(camera.zoom / home) / span, 0, 1) : 1;
+  }
+
+  function dimProgress() {
+    if (forcedLayout === "read") {
+      return 1;
+    }
+    if (forcedLayout === "overlap") {
+      return 0;
+    }
+    return smoothstep(config.zoomDimStart, config.zoomDimEnd, zoomProgress());
+  }
+
+  // Con el zoom, todo el bosque baja de intensidad; las palabras en negrita
+  // quedan a plena opacidad. Al enfocar un texto, el resto baja todavía más.
+  function updateOpacity(dt) {
+    const dim = dimProgress();
+    const base = lerp(1, config.zoomDimOpacity, dim);
+    const k = 1 - Math.pow(1 - config.smoothing, dt * 60);
+
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
+      let target = base;
+      if (activeId !== null) {
+        target =
+          item.data.id === activeId ? 1 : Math.min(base, config.focusOpacity);
+      }
+      item.alpha += (target - item.alpha) * k;
+
+      const alpha = Math.round(item.alpha * 1000) / 1000;
+      if (alpha !== item.paintedAlpha) {
+        item.paintedAlpha = alpha;
+        item.el.style.color =
+          "rgba(" +
+          item.rgb[0] +
+          ", " +
+          item.rgb[1] +
+          ", " +
+          item.rgb[2] +
+          ", " +
+          alpha +
+          ")";
+      }
+    }
+
+    const zoomed = dim > 0.02;
+    if (zoomed !== zoomedClass) {
+      zoomedClass = zoomed;
+      document.body.classList.toggle("is-zoomed", zoomed);
+    }
+  }
+
   function separationAmount() {
     if (forcedLayout === "read") {
       return 1;
@@ -610,6 +704,7 @@
     const amount = separationAmount();
     positionItems(amount);
     updateFocus(amount);
+    updateOpacity(dt);
     updatePendingLyrics(dt);
     updateLyrics(dt);
 
@@ -725,6 +820,7 @@
 
     positionItems(separationAmount());
     camera.apply();
+    updateOpacity(1);
 
     const focusId = params.get("focus");
     const focused = focusId ? byId[focusId] : null;

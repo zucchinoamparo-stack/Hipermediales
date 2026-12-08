@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 import openpyxl
+from openpyxl.cell.rich_text import CellRichText, TextBlock
 
 ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / "data" / "texts.js"
@@ -94,6 +95,12 @@ WIDTH_BY_ZONE = {
 # Los párrafos de música y literatura se cortan en líneas de esta cantidad
 # exacta de palabras enteras.
 WORDS_PER_LINE = 8
+
+# Tipografía propia de una zona: reemplaza a la de la categoría sin tocar el
+# tamaño, el interlineado, el color ni las mayúsculas de cada texto.
+ZONE_FONTS = {
+    "academia": "'Sofia Sans Condensed', 'Roboto Slab', serif",
+}
 
 # Alto extra de la autoría al pie: dos líneas en blanco más la línea del nombre.
 
@@ -172,6 +179,70 @@ def normalize(text):
     for wrong, right in LINE_FIXES.items():
         text = text.replace(wrong, right)
     return "\n".join(line.rstrip() for line in text.split("\n")).strip()
+
+
+def rich_runs(value):
+    """Tramos (texto, negrita) del valor de una celda, con su formato."""
+    if isinstance(value, CellRichText):
+        runs = []
+        for block in value:
+            if isinstance(block, TextBlock):
+                bold = bool(block.font is not None and block.font.b)
+                runs.append((block.text, bold))
+            else:
+                runs.append((str(block), False))
+        return runs
+    return [(str(value or ""), False)]
+
+
+def bold_spans(value, content):
+    """Intervalos [inicio, fin) del texto normalizado que van en negrita.
+
+    El Excel reparte las negritas en tramos sueltos; se ubican en el texto ya
+    normalizado buscando cada tramo en orden, así los saltos de línea y las
+    tabulaciones no corren los índices.
+    """
+    if not isinstance(value, CellRichText):
+        return []
+
+    spans = []
+    cursor = 0
+    for text, bold in rich_runs(value):
+        if not bold:
+            continue
+        core = text.strip()
+        if not core:
+            continue
+        start = content.find(core, cursor)
+        if start < 0:
+            core = core.replace("\xa0", " ")
+            start = content.find(core, cursor)
+        if start < 0:
+            continue
+        spans.append((start, start + len(core)))
+        cursor = start + len(core)
+
+    merged = []
+    for start, end in spans:
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+def split_runs(content, spans):
+    """Convierte el texto y sus intervalos en tramos listos para el navegador."""
+    runs = []
+    position = 0
+    for start, end in spans:
+        if start > position:
+            runs.append({"t": content[position:start], "b": False})
+        runs.append({"t": content[start:end], "b": True})
+        position = end
+    if position < len(content):
+        runs.append({"t": content[position:], "b": False})
+    return runs
 
 
 def zone_for(text_id):
@@ -499,17 +570,21 @@ def forest_layout(entries, metrics):
             return True
 
         best = None
-        for gy in range(-700, 701, 25):
-            for gx in range(-900, 901, 25):
+        # Siempre arriba de LA4: se sube desde el ancla en pasos de la grilla
+        # del bosque y se toma el primer lugar libre, corrido apenas a los
+        # costados si justo arriba no entra nada.
+        offsets = [0, -25, 25, -50, 50, -75, 75, -100, 100]
+        for gy in range(-25, -701, -25):
+            for gx in offsets:
                 x = anchor["x"] + gx
                 y = anchor["y"] + gy
-                if not la1_free(x, y):
-                    continue
-                d = math.hypot(x - anchor["x"], y - anchor["y"])
-                if best is None or d < best[0]:
-                    best = (d, x, y)
+                if la1_free(x, y):
+                    best = (x, y)
+                    break
+            if best:
+                break
         if best:
-            la1["x"], la1["y"] = best[1], best[2]
+            la1["x"], la1["y"] = best
 
     # Normalizar al margen.
     min_x = min(i["x"] - i["w"] / 2 for i in items)
@@ -559,19 +634,23 @@ def forest_layout(entries, metrics):
 
 def main():
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SOURCE
-    wb = openpyxl.load_workbook(source, data_only=True)
+    wb = openpyxl.load_workbook(source, data_only=True, rich_text=True)
     ws = wb[wb.sheetnames[0]]
 
     raw_rows = []
+    raw_values = {}
     for row in range(2, ws.max_row + 1):
         raw_id = ws.cell(row, 1).value
         if not raw_id:
             continue
+        text_id = str(raw_id).strip()
+        value = ws.cell(row, 3).value
+        raw_values[text_id] = value
         raw_rows.append(
             (
-                str(raw_id).strip(),
+                text_id,
                 str(ws.cell(row, 2).value or "").strip().upper(),
-                normalize(ws.cell(row, 3).value or ""),
+                normalize(str(value) if value is not None else ""),
                 str(ws.cell(row, 4).value or "").strip(),
             )
         )
@@ -614,6 +693,13 @@ def main():
         # Los textos de música se muestran como versos (modo letra), no con el
         # corte a 8 palabras: el alto se estima sobre lo que realmente se ve.
         shown = "\n".join(verse_lines) if verse_lines else wrapped
+        # Las negritas del Excel (hoy solo en academia) viajan como tramos para
+        # que el navegador las pueda destacar sin perder el resto del formato.
+        bold_runs = []
+        if zone_for(text_id) == "academia":
+            spans = bold_spans(raw_values.get(text_id), wrapped)
+            if spans:
+                bold_runs = split_runs(wrapped, spans)
         entries.append(
             {
                 "id": text_id,
@@ -627,6 +713,7 @@ def main():
                 "content": wrapped,
                 "content_raw": content,
                 "verse_lines": verse_lines,
+                "bold_runs": bold_runs,
                 "author": author,
             }
         )
@@ -694,11 +781,15 @@ def main():
             "content": entry["content"],
             "author": entry["author"],
         }
+        if entry["bold_runs"]:
+            item["runs"] = entry["bold_runs"]
         if entry["lyrics"]:
             item["lines"] = entry["verse_lines"] or readable_lines(entry["content_raw"])
         texts.append(item)
 
     payload = {"design": design, "categories": CATEGORIES, "texts": texts}
+    if ZONE_FONTS:
+        payload["zoneFonts"] = ZONE_FONTS
     lines = [
         "// Archivo generado por tools/build-data.py — no editar a mano.",
         "window.TEXT_NETWORK = " + json.dumps(payload, ensure_ascii=False, indent=2) + ";",
@@ -718,6 +809,8 @@ def main():
             print(f"    {a} / {b}  ({dx}×{dy} px)")
     else:
         print("  sin solapamientos estimados")
+    with_bold = [e["id"] for e in entries if e["bold_runs"]]
+    print(f"  negritas del Excel en {len(with_bold)} textos: {' '.join(with_bold)}")
 
 
 if __name__ == "__main__":

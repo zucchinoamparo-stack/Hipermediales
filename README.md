@@ -35,7 +35,7 @@ Luego `http://127.0.0.1:8765`.
 ├── data/texts.js       # dataset generado — no editar a mano
 ├── js/app.js           # cámara, render, interpolación, foco, letras y loop
 ├── tools/build-data.py # lee el Excel y escribe data/texts.js
-├── assets/fonts/       # Anton y Roboto Slab en woff2
+├── assets/fonts/       # Anton, Roboto Slab y Sofia Sans Condensed en woff2
 └── PLAN.md             # decisiones de diseño y documentación técnica completa
 ```
 
@@ -102,6 +102,8 @@ Basta con sumar la fila al Excel y volver a correr el script. El texto entra en 
 
 `B-long` es la variante de los textos B largos (más de 400 caracteres): mantiene el gesto display pero en un cuerpo que se puede leer dentro del mapa.
 
+La zona de academia reemplaza la fuente de su categoría por **Sofia Sans Condensed** (mismo cuerpo, interlineado, color y mayúsculas) y respeta las palabras en negrita del Excel: al hacer zoom el resto del texto baja a 35 % y las negritas quedan a plena opacidad; al enfocar un texto, el resto baja a 22 % y sus negritas siguen visibles. En la vista general no se distinguen.
+
 ## Parámetros de desarrollo
 
 - `?debug=1` o tecla `D`: panel de ajuste en vivo.
@@ -112,4 +114,4 @@ Basta con sumar la fila al Excel y volver a correr el script. El texto entra en 
 
 ## Créditos
 
-Tipografías: [Anton](https://fonts.google.com/specimen/Anton) y [Roboto Slab](https://fonts.google.com/specimen/Roboto+Slab), servidas localmente en `assets/fonts/` (licencia SIL Open Font License).
+Tipografías: [Anton](https://fonts.google.com/specimen/Anton), [Roboto Slab](https://fonts.google.com/specimen/Roboto+Slab) y [Sofia Sans Condensed](https://fonts.google.com/specimen/Sofia+Sans+Condensed), servidas localmente en `assets/fonts/` (licencia SIL Open Font License).

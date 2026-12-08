@@ -164,7 +164,29 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "la resonancia no es solo un canal es un medio es la expresión de lo sensible, la prueba de que  las cosas están ahí  lo que se transmite en la vibracion por imitación, en la traslacion análoga y ¿perfecta? de las cosas y su pasaje por el cuerpo lleva a una armonia o a una compresión distinta de las cosas. podríamos decir que es en la resonancia que el sonido posee un cuerpo , posee de posesión, el fantasma que toma cuerpo para acercarse a nosotros para que lo podamos comprender, para hacerse escuchar. Necesita tomar otro cuerpo para poder ser oído.",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "la resonancia no es solo un ",
+          "b": false
+        },
+        {
+          "t": "canal e",
+          "b": true
+        },
+        {
+          "t": "s un medio es la expresión de lo sensible, la prueba de que  las cosas están ahí  lo que se transmite en la vibracion por imitación, en la traslacion análoga y ¿perfecta? de las cosas y su pasaje por el cuerpo lleva a una armonia o a una compresión distinta de las cosas. podríamos decir que es ",
+          "b": false
+        },
+        {
+          "t": "en la resonancia que el sonido posee un cuerpo , posee de posesión, el fantasma que toma cuerpo para acercarse a nosotros",
+          "b": true
+        },
+        {
+          "t": " para que lo podamos comprender, para hacerse escuchar. Necesita tomar otro cuerpo para poder ser oído.",
+          "b": false
+        }
+      ]
     },
     {
       "id": "AM2",
@@ -183,7 +205,37 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Algo así aparece cuando se muere alguien cercano\nqueda resonando en nuestro alrededor\nmucho más cerca y presente que cuando vivía\nde repente está pegado a nosotros\nuna presencia constante y desconcertante\nes nuestro cuerpo el que lo resuena?\npor qué ese momento termina?\nserá que, como toda onda, al desaparecer la fuente esa energía se va disipando?\na más cercano el muerto\nmás fuerte su impacto en nosotros\nmás vibra desde nuestro cuerpo\nmás dura esa resonancia que nos rodea\nesa presencia\nque nunca se va del todo\npero pierde fuerza y forma\npasa de resonar a reverberar en el espacio\na ir perdiendo lentamente con cada rebote un poco de su forma original\na ir convirtiéndose en otra cosa\nque más tiene que ver con nosotros y el espacio en el que lo ponemos\nque con su fuente",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "Algo así aparece cuando se muere alguien cercano\nqueda resonando en nuestro alrededor\nmucho ",
+          "b": false
+        },
+        {
+          "t": "más cerca y presente que cuando vivía",
+          "b": true
+        },
+        {
+          "t": "\nde repente está pegado a nosotros\nuna presencia constante y desconcertante\nes nuestro cuerpo el que lo resuena?\npor qué ese momento termina?\nserá que, como toda onda, ",
+          "b": false
+        },
+        {
+          "t": "al desaparecer la fuente esa energía se va disipando",
+          "b": true
+        },
+        {
+          "t": "?\na más cercano el muerto\nmás fuerte su impacto en nosotros\nmás vibra desde nuestro cuerpo\nmás dura esa resonancia que nos rodea\nesa presencia\nque nunca se va del todo\npero pierde fuerza y forma\npasa de resonar a reverberar en el espacio\na ir ",
+          "b": false
+        },
+        {
+          "t": "perdiendo lentamente con cada rebote un poco de su forma original",
+          "b": true
+        },
+        {
+          "t": "\na ir convirtiéndose en otra cosa\nque más tiene que ver con nosotros y el espacio en el que lo ponemos\nque con su fuente",
+          "b": false
+        }
+      ]
     },
     {
       "id": "AM3",
@@ -202,7 +254,61 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "El fetiche es originalmente un objeto de poderes ficticios. Su uso, tanto del término como del objeto, le ha ido confiriendo una amplia gama de poderes que van desde el de simple amuleto o talismán hasta poderes exclusivamente divinos. El fetiche no tiene fuerza por sí mismo, sólo es el soporte material que el hombre ha fijado en él mediante ritos y sustancias. El fetiche encarna una mezcla de magia, superstición y religiosidad. Muchas poblaciones nativas del África del oeste le llaman juju. (...) Estas figuras se utilizan para obtener la protección personal, de la familia y de los pueblos, alejar a los malos espíritus del poblado, atraer la lluvia, alejar las enfermedades, lograr la curación o como remedio terapéutico, entre otras muchas finalidades.”\nEl fetiche religioso, o sexual al que estamos acostumbrado es lo mismo, un crucifijo o una bombacha no tienen valor fetichista por su mero valor estético, porque es de marmol o de plástico o de encaje, sino porque con nuestro deseo hacemos que encarnen el sacrificio de jesucristo, su dolor, la tortura o la fuente principal de los placeres sexuales.\nLos materiales son esenciales para el fetiche y la  biografía de los objetos y la persona que los elige es lo que los designa como tal.\nEn la novela Crash de Ballard seguimos la historia de un grupo de fetichistas cuya obsesión gira alrededor de los autos, y en particular los choques de autos. En la novela los materiales del auto, la palanca de cambios, el parabrisas roto, la chapa abollada, el tapizado de los asientos y las secuelas físicas de los accidentes son el material que encarna los deseos sexuales de los personajes. Pero no esta no es una simple elección estética, el auto se convierte en el fetiche despues de vivir en carne propia un accidente\n¨ La posición de las manos en el volante y el acelerador, los dedos enfermizos que se volvían apuntando a los pechos, eran elementos de un rito masturbatorio estilizado. La cara enérgica de ángulos desencajados parecía parodiar los tableros deformados del coche, como si supiera que estos instrumentos retorcidos apuntaban a una accesible antología de depravaciones, claves de una vertiginosa sexualidad. ¨ (pag. 118, minotauro, 1984)",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "El fetiche es originalmente un objeto de poderes ficticios. ",
+          "b": false
+        },
+        {
+          "t": "Su uso, tanto del término como del objeto, le ha ido confiriendo una amplia gama de poderes q",
+          "b": true
+        },
+        {
+          "t": "ue van desde el de simple amuleto o talismán hasta poderes exclusivamente divinos. ",
+          "b": false
+        },
+        {
+          "t": "El fetiche no tiene fuerza por sí mismo,",
+          "b": true
+        },
+        {
+          "t": " sólo es el soporte material que el hombre ha fijado en él mediante ritos y sustancias. El fetiche encarna una mezcla de magia, superstición y religiosidad. Muchas poblaciones nativas del África del oeste le llaman juju. (...) Estas figuras se utilizan para obtener la protección personal, de la familia y de los pueblos, alejar a los malos espíritus del poblado, atraer la lluvia, alejar las enfermedades, lograr la curación o como remedio terapéutico, entre otras muchas finalidades.”\nEl fetiche religioso, o sexual al que estamos acostumbrado es lo mismo, ",
+          "b": false
+        },
+        {
+          "t": "un crucifijo o una bombacha no tienen valor fetichista por su mero valor estético,",
+          "b": true
+        },
+        {
+          "t": " porque es de marmol o de plástico o de encaje, sino porque ",
+          "b": false
+        },
+        {
+          "t": "con nuestro deseo hacemos que encarnen el sacrificio de jesucristo,",
+          "b": true
+        },
+        {
+          "t": " su dolor, la tortura o la fuente principal de los placeres sexuales.\nLos materiales son esenciales para el fetiche y la  biografía de los objetos y la persona que los elige es lo que los designa como tal.\nEn la novela ",
+          "b": false
+        },
+        {
+          "t": "Crash de Ballard",
+          "b": true
+        },
+        {
+          "t": " seguimos la historia de un grupo de fetichistas cuya obsesión gira alrededor de los autos, y en particular los choques de autos. En la novela los materiales del auto, la palanca de cambios, el parabrisas roto, la chapa abollada, el tapizado de los asientos y las secuelas físicas de los accidentes son el material que encarna los deseos sexuales de los personajes. Pero no esta no es una simple elección estética, el auto se convierte en el fetiche despues de vivir en carne propia un accidente\n¨ La ",
+          "b": false
+        },
+        {
+          "t": "posición de las manos en el volante y el acelerador, los dedos enfermizos que se volvían apuntando a los pechos, eran elementos de un rito masturbatorio estilizado",
+          "b": true
+        },
+        {
+          "t": ". La cara enérgica de ángulos desencajados parecía parodiar los tableros deformados del coche, como si supiera que estos instrumentos retorcidos apuntaban a una accesible antología de depravaciones, claves de una vertiginosa sexualidad. ¨ (pag. 118, minotauro, 1984)",
+          "b": false
+        }
+      ]
     },
     {
       "id": "LL2",
@@ -614,7 +720,29 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Según Walter Benjamin, la cámara cinematográfica permite acceder a una\nforma especial del inconsciente. Lo llama «inconsciente óptico». Los primeros\nplanos o la cámara lenta harían visibles los micromovimientos y las microacciones\nque escapan al ojo humano. Sacarían a la luz un espacio inconsciente: «Solo\naprendemos sobre el inconsciente óptico a través de ella [la cámara], como\naprendemos sobre el inconsciente instintivo a través del psicoanálisis».[11] Las\nideas de Benjamin sobre el inconsciente óptico pueden trasladarse al régimen de\nla información. El big data y la inteligencia artificial son como una lupa digital\nque descubre el inconsciente oculto del agente tras el espacio consciente de la\nacción. Por analogía con el inconsciente óptico, podemos llamarlo inconsciente\ndigital. El big data y la inteligencia artificial ponen al régimen de la información\nen condiciones de influir en nuestro comportamiento por debajo del umbral de la\nconciencia. El régimen de la información se apodera de esas capas prerreflexivas,\ninstintivas y emotivas del comportamiento que van por delante de las acciones\nconscientes. Su psicopolítica basada en datos interviene en nuestro\ncomportamiento sin que seamos conscientes de ello.",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "Según Walter Benjamin, la cámara cinematográfica permite acceder a una\nforma especial del inconsciente. Lo llama ",
+          "b": false
+        },
+        {
+          "t": "«inconsciente óptico»",
+          "b": true
+        },
+        {
+          "t": ". Los primeros\nplanos o la cámara lenta harían visibles los micromovimientos y las microacciones\nque escapan al ojo humano. Sacarían a la luz un espacio inconsciente: «Solo\naprendemos sobre el inconsciente óptico a través de ella [la cámara], como\naprendemos sobre el inconsciente instintivo a través del psicoanálisis».[11] Las\nideas de Benjamin sobre el inconsciente óptico pueden trasladarse al régimen de\nla información. ",
+          "b": false
+        },
+        {
+          "t": "El big data y la inteligencia artificial son como una lupa digital",
+          "b": true
+        },
+        {
+          "t": "\nque descubre el inconsciente oculto del agente tras el espacio consciente de la\nacción. Por analogía con el inconsciente óptico, podemos llamarlo inconsciente\ndigital. El big data y la inteligencia artificial ponen al régimen de la información\nen condiciones de influir en nuestro comportamiento por debajo del umbral de la\nconciencia. El régimen de la información se apodera de esas capas prerreflexivas,\ninstintivas y emotivas del comportamiento que van por delante de las acciones\nconscientes. Su psicopolítica basada en datos interviene en nuestro\ncomportamiento sin que seamos conscientes de ello.",
+          "b": false
+        }
+      ]
     },
     {
       "id": "AU5",
@@ -633,7 +761,21 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "El problema de las iglesias es exactamente el mismo: todos los participantes deben\npresenciar el sacrificio de la misa y servir de audiencia a la palabra del\nsacerdote. Actualmente, continúa Giulius, el problema fundamental\npara la arquitectura moderna es exactamente el inverso. Se trata de\nhacer que el mayor número de personas pueda ser ofrecido como\nespectáculo a un solo individuo encargado de vigilarlas.»\nAl escribir esto Giulius estaba pensando en el Panóptico, de Bent\nham y, en términos generales, en la arquitectura de las prisiones, los\nhospitales, las escuelas, etc. Se refería al problema de cómo lograr no\nuna arquitectura del espectáculo como la griega, sino una arquitectura\nde la vigilancia, que haga posible que una única mirada pueda recorrer\nel mayor número de rostros, cuerpos, actitudes, la mayor cantidad\nposible de celdas. «Ahora bien, dice Giulius, el surgimiento de este\nproblema arquitectónico es un correlato de la desaparición de una\nsociedad que vivía en comunidad espiritual y religiosa y la aparición de\nuna sociedad estatal. El Estado se presenta como una cierta disposición\nespacial y social de los individuos, en la que todos están sometidos a\nuna única vigilancia.» Al concluir su explicación sobre estos dos tipos\nde arquitectura Giulius afirma que no se trata de un simple problema\narquitectónico sino que esta diferencia es fundamental en la historia\ndel espíritu humano.\nGiulius no fue el único que percibió en su tiempo este fenómeno\nde inversión del espectáculo en vigilancia o de nacimiento de una\nsociedad panóptica.",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "El problema de las iglesias es exactamente el mismo: todos los participantes deben\npresenciar el sacrificio de la misa y servir de audiencia a la palabra del\nsacerdote. Actualmente, continúa Giulius, el problema fundamental\npara la arquitectura moderna es exactamente el inverso. Se trata de\nhacer que el mayor número de personas pueda ser ofrecido como\nespectáculo a un solo individuo encargado de vigilarlas.»\nAl escribir esto Giulius estaba pensando en el ",
+          "b": false
+        },
+        {
+          "t": "Panóptico,",
+          "b": true
+        },
+        {
+          "t": " de Bent\nham y, en términos generales, en la arquitectura de las prisiones, los\nhospitales, las escuelas, etc. Se refería al problema de cómo lograr no\nuna arquitectura del espectáculo como la griega, sino una arquitectura\nde la vigilancia, que haga posible que una única mirada pueda recorrer\nel mayor número de rostros, cuerpos, actitudes, la mayor cantidad\nposible de celdas. «Ahora bien, dice Giulius, el surgimiento de este\nproblema arquitectónico es un correlato de la desaparición de una\nsociedad que vivía en comunidad espiritual y religiosa y la aparición de\nuna sociedad estatal. El Estado se presenta como una cierta disposición\nespacial y social de los individuos, en la que todos están sometidos a\nuna única vigilancia.» Al concluir su explicación sobre estos dos tipos\nde arquitectura Giulius afirma que no se trata de un simple problema\narquitectónico sino que esta diferencia es fundamental en la historia\ndel espíritu humano.\nGiulius no fue el único que percibió en su tiempo este fenómeno\nde inversión del espectáculo en vigilancia o de nacimiento de una\nsociedad panóptica.",
+          "b": false
+        }
+      ]
     },
     {
       "id": "AU6",
@@ -671,7 +813,17 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Freud’s description of the uncanny as eerie or frightening, the unhomely\nsensations arising from that which is unfamiliar and uncertain, particularly\nwhen they are once familiar feelings that have become secret or repressed,\nextended to the uncanny nature of silence and darkness. Inconclusively,\nat the end of his famous essay, he attributed this to infantile anxieties that\nnone of us fully overcome. Such fears may be childish, but they are rooted\nin very deep memories of unknown sounds and eerie silences overheard\nin the dark. Perhaps this returns us once again to the womb, fl oating in\ndarkness, eavesdropping on mysterious sounds from the unknown world\noutside. These anxieties are not easily overcome, so when a writer or\ndirector needs to evoke atmospheres, administer shocks or summon the\nuncanny, sound is powerful in its capacity to disturb, to unsettle and install\ndread.\nJust as a silent reader is implicitly a containment of sounds, so the letter\nitself, the silent speaker, can become a listener. ‘The door was shut; and to\nsuppose that wood, when it creaks, transmits anything save that rats are\nbusy and wood dry is childish’, wrote Virginia Woolf in Jacob’s Room. And\nyet, a letter, personifi ed as Jacob’s mother, sits waiting on the hall table,\neavesdropping on the faint sounds of her son (his unthinkable sexuality),",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "Freud’s description of the uncanny as eerie or frightening, the unhomely\nsensations arising from that which is unfamiliar and uncertain, particularly\nwhen they are once familiar feelings that have become secret or repressed,\nextended to the uncanny nature of silence and darkness. Inconclusively,\nat the end of his famous essay, he attributed this to infantile anxieties that\nnone of us fully overcome. Such fears may be childish, but they are rooted\nin very deep memories of unknown sounds and eerie silences overheard\nin the dark. Perhaps this returns us once again to the womb, fl oating in\ndarkness, eavesdropping on mysterious sounds from the unknown world\noutside. These anxieties are not easily overcome, so when a writer or\ndirector needs to evoke atmospheres, administer shocks or summon the\nuncanny, sound is powerful in its capacity to disturb, to unsettle and install\ndread.\nJust as a silent reader is implicitly a containment of sounds, so the letter\nitself, the silent speaker, can become a listener. ‘The door was shut; and to\nsuppose that wood, when it creaks, transmits anything save that rats are\nbusy and wood dry is childish’, wrote Virginia Woolf in Jacob’s Room. And\nyet, a letter, personifi ed as Jacob’s mother, sits waiting on the hall table,\n",
+          "b": false
+        },
+        {
+          "t": "eavesdropping on the faint sounds of her son (his unthinkable sexuality),",
+          "b": true
+        }
+      ]
     },
     {
       "id": "AU8",
@@ -690,7 +842,21 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Sinister Resonance begins with the premise that sound is a haunting,\na ghost, a presence whose location in space is ambiguous and whose\nexistence in time is transitory. The intangibility of sound is uncanny — a\nphenomenal presence both in the head, at its point of source and all around\n— so never entirely distinct from auditory hallucinations. The close listener\nis like a medium who draws out substance from that which is not entirely\nthere. Listening, after all, is always a form of eavesdropping\nBecause sound vanishes into air and past time, the history of listening\nmust be constructed from the narratives of myth and fi ction, ‘silent’ arts\nsuch as painting, the resonance of architecture, auditory artefacts and\nnature. In such contexts, sound often functions as a metaphor for mysti\ncal revelation, instability, forbidden desires, disorder, formlessness, the\nsupernatural, for the breaking of social taboos, the unknown, unconscious\nand extra- human.",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "Sinister Resonance begins with the premise that sound is a haunting,\na ghost, a presence whose location in space is ambiguous and whose\nexistence in time is transitory. The intangibility of sound is uncanny — a\nphenomenal ",
+          "b": false
+        },
+        {
+          "t": "presence both in the head, at its point of source and all around",
+          "b": true
+        },
+        {
+          "t": "\n— so never entirely distinct from auditory hallucinations. The close listener\nis like a medium who draws out substance from that which is not entirely\nthere. Listening, after all, is always a form of eavesdropping\nBecause sound vanishes into air and past time, the history of listening\nmust be constructed from the narratives of myth and fi ction, ‘silent’ arts\nsuch as painting, the resonance of architecture, auditory artefacts and\nnature. In such contexts, sound often functions as a metaphor for mysti\ncal revelation, instability, forbidden desires, disorder, formlessness, the\nsupernatural, for the breaking of social taboos, the unknown, unconscious\nand extra- human.",
+          "b": false
+        }
+      ]
     },
     {
       "id": "AU9",
@@ -709,7 +875,21 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "Are the mind and its experiences only the brain? Is the mind limited to the\nbody? Mainstream neuroscience assumes the affirmative to both questions,\nbut the only evidence for that position is that changes in the brain can\naffect experience and behavior, and vice versa. To take such two-way inter\nactions as a brain monism depends on a scientific materialist metaphysics,\nnot on science itself. It also depends on the assumption that we now know\neverything basic that there is to know about matter and living bodies. And\nfinally it assumes that there is no faculty of knowing beyond the dualistic\nmind of samsara and phase 1 enaction.\nEvidence contrary to these assumptions has been slowly accumulating\nfor the past century. Best known by Westerners are the alternative physiolo\ngies offered by the yogic (and Asian medical) views of the body in which\nthe body is regarded as a pattern of energy. The energy channels described\nin these systems do not correspond to the nervous system of Western\nphysiology",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "Are the mind and its experiences only the brain? Is the mind limited to the\nbody? Mainstream neuroscience assumes the affirmative to both questions,\nbut the only evidence for that position is that changes in the brain can\naffect experience and behavior, and vice versa. To take such two-way inter\nactions as a brain monism depends on a scientific materialist metaphysics,\nnot on science itself. It also depends on the assumption that we now know\neverything basic that there is to know about matter and living bodies. And\nfinally it assumes that there is no faculty of knowing beyond the dualistic\nmind of samsara and phase 1 enaction.\nEvidence contrary to these assumptions has been slowly accumulating\nfor the past century. Best known by Westerners are the alternative physiolo\ngies offered by the yogic (and Asian medical) views of the body in which\n",
+          "b": false
+        },
+        {
+          "t": "the body is regarded as a pattern of energy",
+          "b": true
+        },
+        {
+          "t": ". The energy channels described\nin these systems do not correspond to the nervous system of Western\nphysiology",
+          "b": false
+        }
+      ]
     },
     {
       "id": "AU10",
@@ -728,7 +908,45 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "\"Se llama mi Genius, porque mehaengendrado (Genius\nmeus nominatur, quia megenuit).\" Pero eso no basta. Genius\nno era solamente la personificación de la energía sexual. Cier\ntamente cada ser humano varón tenía su propio Genius y\ncada mujer tenía suJuno, ambosmanifestacionesdela fecun\ndidad que genera y perpetúa la vida. Pero, como es evidente\nen el término ingenium, que designa la suma de las cualidades\nfísicas y morales innatas en aquel que comienza a ser, Genius\nera de alguna manera la divinización de la persona, el princi\npio que rige y expresa toda su existencia. Por esto a Genius era\nconsagrada la frente, no el pubis; y el gesto de llevarnos la\nmano a la frente, que hacemos casi sin darnos cuenta en los\nmomentos de desconcierto, cuando nos parece casi que nos\nhemos olvidado de nosotros mismos, recuerda el gesto ritual\ndel culto de Genius (unde venerantes deum tangimusfontem).\ny dado que este dios es, en cierto sentido, el más íntimo y\npropio, es necesario aplacarlo y mantenerlo propicio en todos\nlos aspectos y en todos los momentos de la vida.",
-      "author": ""
+      "author": "",
+      "runs": [
+        {
+          "t": "\"Se llama mi Genius, porque mehaengendrado (Genius\nmeus nominatur, quia megenuit).\" Pero eso no basta. ",
+          "b": false
+        },
+        {
+          "t": "Genius\nno era solamente la personificación de la energía sexual. C",
+          "b": true
+        },
+        {
+          "t": "ier\ntamente cada ser humano varón tenía su propio Genius y\ncada mujer tenía suJuno, ambosmanifestacionesdela fecun\ndidad que genera y perpetúa la vida. Pero, como es evidente\nen el término ingenium, que designa la suma de las cualidades\nfísicas y morales innatas en aquel que comienza a ser, Genius\nera de alguna manera l",
+          "b": false
+        },
+        {
+          "t": "a divinización de la persona, el princi\npio que rige y expresa toda su existencia.",
+          "b": true
+        },
+        {
+          "t": " Por esto a Genius era\nconsagrada la frente, no el pubis; y el gesto de llevarnos la\nmano a la frente, que hacemos casi sin darnos cuenta en los\nmomentos de desconcierto, ",
+          "b": false
+        },
+        {
+          "t": "cuando nos parece casi que nos\nhemos olvidado de nosotros mismos, recuerda el gesto ritual\ndel culto de Genius",
+          "b": true
+        },
+        {
+          "t": " (unde venerantes deum tangimusfontem).\ny dado que ",
+          "b": false
+        },
+        {
+          "t": "este dios es, en cierto sentido, el más íntimo y\npropio",
+          "b": true
+        },
+        {
+          "t": ", es necesario aplacarlo y mantenerlo propicio en todos\nlos aspectos y en todos los momentos de la vida.",
+          "b": false
+        }
+      ]
     },
     {
       "id": "LA5",
@@ -880,7 +1098,33 @@ window.TEXT_NETWORK = {
       },
       "rotation": 0.0,
       "content": "No se trata de que odiemos incondicionalmente todo lo que brilla, pero, en lugar de aquello que resplandece superficialmente, nos agradan más los objetos que poseen una profunda sombra. Me refiero a los objetos, ya sean piedras naturales o utensilios creados por las manos humanas, que adquieren un brillo cubierto de turbiedad que nos recuerda al lustre del tiempo. Aunque pueda sonar bien hablar del  «lustre del tiempo», la verdad es que no se trata más que del brillo que dejan las marcas de los dedos",
-      "author": "Junichirō tanizaki"
+      "author": "Junichirō tanizaki",
+      "runs": [
+        {
+          "t": "No se trata de que odiemos incondicionalmente todo lo que brilla",
+          "b": true
+        },
+        {
+          "t": ", pero, en lugar de aquello que resplandece superficialmente, ",
+          "b": false
+        },
+        {
+          "t": "nos agradan más los objetos que poseen una profunda sombra",
+          "b": true
+        },
+        {
+          "t": ". Me refiero a los objetos, ya sean piedras naturales o utensilios creados por las manos humanas, que adquieren ",
+          "b": false
+        },
+        {
+          "t": "un brillo cubierto de turbiedad que nos recuerda al lustre del tiempo",
+          "b": true
+        },
+        {
+          "t": ". Aunque pueda sonar bien hablar del  «lustre del tiempo», la verdad es que no se trata más que del brillo que dejan las marcas de los dedos",
+          "b": false
+        }
+      ]
     },
     {
       "id": "LU8",
@@ -1072,5 +1316,8 @@ window.TEXT_NETWORK = {
       "content": "Nos reunimos los fines de semana, antes del\ndomingo, estúpido domingo, el día más triste y\npesaroso. El domingo es un día clausurado: la\nrealidad está ahí, sin esperanza, sin adornos, es\ndecir, sin arte. A lo sumo, se puede\ndormir un rato más, entre el ruido de\nla ducha del vecino, del ascensor cargado de\nniños (los niños están sueltos los domingos, y\nnadie sabe qué puede ocurrir con tanta explosión\nde hormonas) o del teléfono, que siempre suena\npara anunciar la visita ritual de los suegros,\nun aniversario olvidado o la enfermedad de la\ntía abuela que, entre otras cosas, ya tiene\nochenta años. El peso de la realidad, eso\nes el domingo: cuando uno tiene la irremediable\ncomprobación de que el apartamento es pequeño para\ncuatro personas, de que la falta de espacio\ncrea hostilidad (o la manifiesta), de que se\npuede comer paella o cordero al horno, de\nque si se va al cine con el\nmarido una se siente sola, pero si se\nva al cine sola, se siente sola",
       "author": "Cristina Peri Rossi"
     }
-  ]
+  ],
+  "zoneFonts": {
+    "academia": "'Sofia Sans Condensed', 'Roboto Slab', serif"
+  }
 };
