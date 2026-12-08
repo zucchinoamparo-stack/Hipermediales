@@ -25,6 +25,10 @@ Luego `http://127.0.0.1:8765`.
 - La cámara queda acotada al lienzo: no se puede perder la página.
 - No hay menú, botones ni texto de interfaz.
 
+## Solo computadora
+
+La página está pensada para navegarse con mouse o trackpad en una computadora. En celulares y tablets (punteros táctiles o pantallas de hasta 700 px) el mapa queda de fondo atenuado y encima aparece un aviso a pantalla completa en Anton que invita a abrirla en una computadora.
+
 ## Estructura
 
 ```
@@ -105,7 +109,7 @@ Basta con sumar la fila al Excel y volver a correr el script. El texto entra en 
 
 La zona de academia reemplaza la fuente de su categoría por **Sofia Sans Condensed** (mismo cuerpo, interlineado, color y mayúsculas) y respeta las palabras en negrita del Excel: al hacer zoom el resto del texto baja a 15 % y las negritas quedan a plena opacidad; al enfocar un texto, el resto baja a 8 % y sus negritas siguen visibles. En la vista general no se distinguen.
 
-La zona de literatura respeta las **frases subrayadas** del Excel: van en rojo (`#a85050`) con la línea de subrayado siempre visible y, al hacer zoom, respiran con un fade in/out de 5 segundos entre 100 % y 10 %, desfasadas por texto, mientras el resto del bloque se atenúa. Al enfocar un texto, su propia frase respira más suave (100 % ↔ 55 %) y las frases de los demás mantienen el efecto completo. Además, la literatura usa un interlineado 25 % más alto que su categoría para que el subrayado no toque el renglón siguiente.
+La zona de literatura respeta las **frases subrayadas** del Excel: van en rojo (`#a85050`) con la línea de subrayado siempre visible y, al hacer zoom, respiran con un fade in/out de 5 segundos entre 100 % y 10 %, desfasadas por texto, mientras el resto del bloque se atenúa. Al enfocar un texto, su propia frase respira más suave (100 % ↔ 55 %) y las frases de los demás mantienen el efecto completo. Además, la literatura usa un interlineado 20 % más alto que su categoría para que el subrayado no toque el renglón siguiente.
 
 ## Parámetros de desarrollo
 

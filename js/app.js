@@ -24,6 +24,63 @@
   const stage = document.getElementById("stage");
   const world = document.getElementById("world");
   const debugPanel = document.getElementById("debug");
+  const deviceGate = document.getElementById("device-gate");
+
+  // La página solo se navega desde una computadora. En celulares y tablets se
+  // muestra el aviso con la página atenuada detrás.
+  function isMobileDevice() {
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const noHover = window.matchMedia("(hover: none)").matches;
+    const touch = navigator.maxTouchPoints > 0;
+    const narrow = window.innerWidth <= 700;
+    // Celulares y tablets: puntero grueso sin hover, o pantalla chica táctil.
+    return (coarse && noHover) || (narrow && touch);
+  }
+
+  function fitDeviceGate() {
+    if (!deviceGate) {
+      return;
+    }
+    const text = deviceGate.querySelector(".device-gate__text");
+    if (!text) {
+      return;
+    }
+    const style = window.getComputedStyle(deviceGate);
+    const padX =
+      parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const padY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    const availW = Math.max(1, window.innerWidth - padX);
+    const availH = Math.max(1, window.innerHeight - padY);
+
+    text.style.width = availW + "px";
+    // Busca el cuerpo de letra más grande que entre completo en pantalla.
+    let low = 8;
+    let high = 240;
+    let best = low;
+    for (let i = 0; i < 24; i += 1) {
+      const mid = (low + high) / 2;
+      text.style.fontSize = mid + "px";
+      const fits =
+        text.scrollHeight <= availH + 0.5 && text.scrollWidth <= availW + 0.5;
+      if (fits) {
+        best = mid;
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    text.style.fontSize = best + "px";
+  }
+
+  function updateDeviceGate() {
+    const gated = isMobileDevice();
+    document.body.classList.toggle("is-gated", gated);
+    if (gated) {
+      fitDeviceGate();
+    }
+  }
+
+  updateDeviceGate();
 
   document.documentElement.style.setProperty("--bg", data.design.background);
   document.documentElement.style.setProperty("--focus-opacity", config.focusOpacity);
@@ -754,6 +811,7 @@
   });
 
   window.addEventListener("resize", function () {
+    updateDeviceGate();
     const wasHome =
       camera.homeZoom > 0 &&
       Math.abs(camera.targetZoom - camera.homeZoom) < 0.001;
@@ -903,6 +961,11 @@
 
     setupDebug();
     document.body.classList.add("is-ready");
+
+    // Con la tipografía ya cargada, ajusta el aviso al tamaño real de pantalla.
+    if (document.body.classList.contains("is-gated")) {
+      fitDeviceGate();
+    }
 
     if (focused) {
       updateFocus(separationAmount());

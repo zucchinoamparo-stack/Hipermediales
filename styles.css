@@ -261,3 +261,48 @@ body.is-zoomed .text__bold {
 #debug button:hover {
   border-color: rgba(255, 255, 255, 0.5);
 }
+
+/* Aviso para celulares y tablets: la página queda de fondo, atenuada, y el
+   texto en Anton ocupa toda la pantalla. En computadora no se muestra. */
+.device-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(5vmin + env(safe-area-inset-top))
+    calc(5vmin + env(safe-area-inset-right))
+    calc(5vmin + env(safe-area-inset-bottom))
+    calc(5vmin + env(safe-area-inset-left));
+  background: rgba(0, 0, 0, 0.82);
+  color: #f2efe6;
+}
+
+body.is-gated .device-gate {
+  display: flex;
+}
+
+body.is-gated #stage {
+  pointer-events: none;
+}
+
+.device-gate__text {
+  width: 100%;
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.device-gate__text p {
+  margin: 0;
+}
+
+.device-gate__text p + p {
+  margin-top: 0.5em;
+}
