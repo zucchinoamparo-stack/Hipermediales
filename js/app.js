@@ -13,7 +13,7 @@
     config.lyricsSettle = 0.18;
   }
   if (!Number.isFinite(config.phraseBreathePeriod)) {
-    config.phraseBreathePeriod = 2;
+    config.phraseBreathePeriod = 3.5;
   }
   if (!Number.isFinite(config.phraseBreatheMin)) {
     config.phraseBreatheMin = 0.1;
